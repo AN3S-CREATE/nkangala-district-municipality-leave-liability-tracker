@@ -32,6 +32,7 @@
       "type": "user/automation/trigger_manual",
       "enabled": true,
       "approvalMode": "approve-required",
+      "allowPublic": true,
       "config": {
         "flowId": {
           "id": "01KWMW3G6NAK7DQS4ED02ZSCPT",
