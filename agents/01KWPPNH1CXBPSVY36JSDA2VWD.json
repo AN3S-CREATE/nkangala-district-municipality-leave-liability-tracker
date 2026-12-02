@@ -32,6 +32,7 @@
       "type": "user/automation/action",
       "enabled": true,
       "approvalMode": "approve-required",
+      "allowPublic": true,
       "config": {
         "input": {},
         "pieceName": "@taskade/automade-internalpiece-taskade",
@@ -44,6 +45,7 @@
       "type": "user/automation/action",
       "enabled": true,
       "approvalMode": "approve-required",
+      "allowPublic": true,
       "config": {
         "input": {},
         "pieceName": "@taskade/automade-internalpiece-taskade",
@@ -56,6 +58,7 @@
       "type": "user/automation/action",
       "enabled": true,
       "approvalMode": "approve-required",
+      "allowPublic": true,
       "config": {
         "input": {},
         "pieceName": "@taskade/automade-internalpiece-taskade",
