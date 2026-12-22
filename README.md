@@ -208,6 +208,27 @@ Day figures are rounded to two decimals and ZAR amounts to cents, half away from
 
 **This is not legal advice.** It does not replace the municipality's leave policy, collective agreements, the BCEA or National Treasury guidance. The assumptions still to be confirmed with HR are listed in [docs/DOMAIN.md](docs/DOMAIN.md).
 
+## From Change to Release
+
+```mermaid
+flowchart LR
+  A["Change in apps/default/src"] --> B["Every-change gate: typecheck, syntax, coverage"]
+  B --> C["Pull request using the repository template"]
+  C --> D["CI on GitHub Actions"]
+  D --> E["Review and merge to main"]
+  E --> F["Taskade Genesis republish"]
+  F --> G["Post-deploy health checks"]
+  G --> H["Weekly, monthly and quarterly maintenance"]
+```
+
+1. **Change the source.** Work inside `apps/default/src`, keeping template-owned `ui/` and `blocks/` untouched.
+2. **Run the gate.** `npm run typecheck`, `npm run check:syntax` and `npm run test:coverage` must pass locally before review.
+3. **Open a pull request.** The template asks for documentation updates, a personal-data check and UI notes.
+4. **Let CI decide.** GitHub Actions repeats the gate on every push and pull request.
+5. **Merge and republish.** The Taskade platform builds and hosts the app; a release is a republish of the reviewed commit.
+6. **Verify in production.** Load, auth, row reconciliation, a write test, an audit run and a clean console, per [docs/OPERATIONS.md](docs/OPERATIONS.md).
+7. **Keep the cadence.** Weekly warnings, monthly audit reconciliation and quarterly access and dependency review, per [docs/MAINTENANCE.md](docs/MAINTENANCE.md).
+
 ## Engineering Decisions
 
 **Recompute rather than trust.** A Taskade row can be edited by hand, partially written or left over from an older formula. Trusting the stored closing balance could overstate or understate the municipality's liability, so derived values are always rebuilt from source figures and stored disagreements become visible warnings. The trade-off is a little more work per read in exchange for a number that is defensible.
@@ -235,6 +256,7 @@ Day figures are rounded to two decimals and ZAR amounts to cents, half away from
 | **Platform-bound** | The full app build, deployment and OIDC session only exist inside the Taskade environment; `apps/default/scripts/build.mjs` is supplied by the platform and is not part of this export |
 | **Known limitations** | No end-to-end browser tests; no server-side monitoring or alerting; no export audit trail; row scoping depends on platform enforcement; the repository contains operational exports and must stay private |
 | **Open follow-ups** | POPIA governance decisions (Information Officer details, retention schedule, operator agreements, export audit trail, MFA/SSO policy), and supply-chain tooling beyond the weekly audit. Tracked in [docs/SECURITY.md](docs/SECURITY.md) and [docs/OPERATIONS.md](docs/OPERATIONS.md) |
+| **Unverified from this repository** | Row-scoping enforcement, the deployed OIDC configuration and live browser behaviour can only be confirmed in the Taskade environment; they are not provable from source alone |
 | **Experimental** | Nothing is marked experimental in the repository |
 
 No public roadmap is published. The documented follow-ups above are the roadmap of record.
@@ -254,6 +276,8 @@ Priorities below are engineering assessments, not repository claims.
 | Supply chain | Only a weekly `npm audit` (high and above); no SBOM or lockfile review of the platform bundle | [docs/SECURITY.md](docs/SECURITY.md), `.github/workflows/dependency-audit.yml` | **Medium** | Add dependency review and an SBOM for the root tooling; rely on the platform for the app bundle |
 | Test depth | `csv.ts` is the least-covered module at 83.95% statements | Coverage report, 2026-12-22 | **Low** | Add cases for the uncovered import and export branches |
 | Platform coupling | Identity, storage and hosting are all Taskade-owned | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | **Medium** | Accept by design; keep the domain logic free of platform imports so it can move |
+| Accessibility | Labels, a skip link, an alert dialog for deletion and documented contrast choices exist, but there is no automated accessibility audit | `apps/default/src/App.tsx`, `apps/default/src/index.css` | **Medium** | Run axe or Lighthouse against the deployed app, record the results and fix what it finds |
+| Performance | No bundle-size budget, profiling or Core Web Vitals measurement exists in the repository | The four test files cover logic, CSV, mapping and store only | **Medium** | Measure the deployed SPA (LCP, INP, CLS), set a budget and record it here |
 
 ## Getting Started
 
@@ -269,6 +293,21 @@ npm run test:watch   # watch mode while developing
 ```
 
 The last verified run produced 72 passing tests and the coverage table quoted above. The `apps/default` manifest depends on `@taskade/*` workspace packages that only resolve inside Taskade, so an install inside `apps/default` is not supported from this repository.
+
+<details>
+<summary>Last verified run · 2026-12-22</summary>
+
+```text
+Test Files  4 passed (4)
+     Tests  72 passed (72)
+
+Statements : 93.63% ( 294/314 )
+Branches   : 85.35% ( 169/198 )
+Functions  : 94.73% ( 54/57 )
+Lines      : 94.6%  ( 263/278 )
+```
+
+</details>
 
 **Configuration:** there are no runtime environment variables. Project, agent and flow identifiers, the seven divisions and the R50 000 threshold are literals in `apps/default/src/config/`. Changing one is a code change and requires a republish.
 
