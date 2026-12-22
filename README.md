@@ -108,6 +108,7 @@ Operational runbook: [docs/OPERATIONS.md](docs/OPERATIONS.md).
 | [docs/DOMAIN.md](docs/DOMAIN.md) | Leave-liability semantics, formulas, thresholds, edge cases |
 | [docs/SECURITY.md](docs/SECURITY.md) | Threat model, POPIA handling, auth, logging, open risks |
 | [docs/OPERATIONS.md](docs/OPERATIONS.md) | Deploy, configure, monitor, troubleshoot, incident response |
+| [docs/MAINTENANCE.md](docs/MAINTENANCE.md) | Weekly / monthly / quarterly maintenance cadence |
 | [docs/TESTING.md](docs/TESTING.md) | Test strategy, coverage, what is and isn't verified |
 | [SECURITY.md](SECURITY.md) | Vulnerability disclosure |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |

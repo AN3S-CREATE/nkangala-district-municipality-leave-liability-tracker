@@ -3,6 +3,13 @@
 All notable changes to the NKANGALA Leave Liability Tracker are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows the platform release.
 
+## [Unreleased]
+
+### Added
+- `docs/MAINTENANCE.md`: weekly / monthly / quarterly / on-policy-change cadence with owners and evidence.
+- Pull-request template enforcing the every-change gate and the personal-data check.
+- Scheduled **Dependency audit** workflow (weekly `npm audit --audit-level=high`).
+
 ## [1.0.0] — 2026-12-22
 
 ### Added

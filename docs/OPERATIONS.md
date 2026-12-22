@@ -24,13 +24,15 @@ Changing an id is a code change and requires a republish.
 
 ## Routine operations
 
+The full cadence, owners and evidence requirements live in [MAINTENANCE.md](MAINTENANCE.md). Summary:
+
 | Cadence | Task |
 |---|---|
-| Daily | Check the dashboard loads, error banner is clear, and the ledger count matches expectations |
-| Weekly | Review Risk Dashboard data-quality warnings; correct stored values or source rows |
-| Monthly | Run the ZAR audit after reconciling balances; compare with HR/payroll reports |
-| Quarterly | Review access (who has collaborator access), export leftovers and retention |
-| On policy change | Update `DIVISIONS`, threshold, validation limits, and this documentation together |
+| Every change | `npm test`, `npm run typecheck`, `npm run check:syntax` (CI enforces) |
+| Weekly | Clear Risk Dashboard warnings; reconcile the ledger count |
+| Monthly | Run the ZAR audit; compare with HR/payroll; review error logs |
+| Quarterly | Access review, dependency review, retention/export cleanup, re-verify row scoping |
+| On policy change | Update `DIVISIONS`, threshold, limits, the Taskade schema and `docs/DOMAIN.md` together |
 
 ## Health checks
 
