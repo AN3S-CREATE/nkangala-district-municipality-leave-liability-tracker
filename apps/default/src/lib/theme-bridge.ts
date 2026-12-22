@@ -90,11 +90,30 @@ function buildCssBlock(
   return `${selector} {\n${declarations}\n}`;
 }
 
+/**
+ * Origin of the embedding frame when the browser exposes it
+ * (`location.ancestorOrigins`, Chromium). Falls back to null, which keeps the
+ * existing `'*'` postMessage target for other browsers.
+ */
+function parentOrigin(): string | null {
+  try {
+    const origins = (window.location as Location & {
+      ancestorOrigins?: { length: number; [index: number]: string };
+    }).ancestorOrigins;
+    if (origins != null && origins.length > 0) return origins[0] ?? null;
+  } catch {
+    // Not supported in this context.
+  }
+  return null;
+}
+
 export function setupThemeBridge() {
   const appliedKeys = new Set<string>();
+  const expectedOrigin = parentOrigin();
   window.addEventListener('message', (event) => {
-    // Only accept messages from the parent frame
+    // Only accept messages from the parent frame (and, when known, its origin).
     if (event.source !== window.parent) return;
+    if (expectedOrigin != null && event.origin !== expectedOrigin) return;
 
     if (event.data?.type === 'TASKADE_THEME_UPDATE') {
       const vars: Record<string, string> | undefined = event.data.data?.vars;
@@ -143,7 +162,7 @@ export function setupThemeBridge() {
         ].join('\n\n');
       }
 
-      window.parent.postMessage({ type: 'TASKADE_THEME_APPLIED' }, '*');
+      window.parent.postMessage({ type: 'TASKADE_THEME_APPLIED' }, expectedOrigin ?? '*');
       return;
     }
 
@@ -160,7 +179,7 @@ export function setupThemeBridge() {
 
       window.parent.postMessage(
         { type: 'TASKADE_THEME_CURRENT', data: { vars } },
-        '*',
+        expectedOrigin ?? '*',
       );
       return;
     }

@@ -54,8 +54,10 @@ export function AgentChatPanel() {
     <>
       <Button
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-5 right-5 z-40 size-14 rounded-full bg-[hsl(var(--gold))] text-black shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[hsl(var(--gold-hover))]"
+        className="fixed bottom-5 right-5 z-40 size-14 rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--gold-foreground))] shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-[hsl(var(--gold-hover))]"
         size="icon"
+        aria-label={open ? 'Close assistant panel' : 'Open assistant panel'}
+        aria-expanded={open}
       >
         {open ? <X className="size-5" /> : <MessageCircle className="size-5" />}
       </Button>
@@ -65,30 +67,38 @@ export function AgentChatPanel() {
           <button
             aria-label="Close chat"
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-30 bg-black/30 backdrop-blur-sm sm:hidden"
+            className="fixed inset-0 z-30 bg-[hsl(var(--scrim))]/30 backdrop-blur-sm sm:hidden"
           />
           <div className="fixed inset-0 z-40 flex flex-col bg-background sm:inset-auto sm:bottom-24 sm:right-5 sm:h-[600px] sm:w-[400px] sm:rounded-xl sm:border sm:shadow-2xl">
-            <div className="flex items-center justify-between border-b bg-[hsl(var(--forest))] px-4 py-3 text-white sm:rounded-t-xl">
+            <div className="flex items-center justify-between border-b bg-[hsl(var(--forest))] px-4 py-3 text-[hsl(var(--forest-foreground))] sm:rounded-t-xl">
               <div>
                 <p className="text-sm font-bold">{activeConfig.agentName}</p>
-                <p className="text-xs text-white/70">NKANGALA District Municipality</p>
+                <p className="text-xs opacity-70">NKANGALA District Municipality</p>
               </div>
-              <Button size="icon" variant="ghost" className="size-8 text-white hover:bg-white/10" onClick={() => setOpen(false)}>
+              <Button
+                size="icon"
+                variant="ghost"
+                className="size-8 text-[hsl(var(--forest-foreground))] hover:bg-[hsl(var(--forest-foreground))]/10"
+                onClick={() => setOpen(false)}
+                aria-label="Close assistant panel"
+              >
                 <X className="size-4" />
               </Button>
             </div>
 
-            <div className="flex shrink-0 border-b bg-white">
+            <div className="flex shrink-0 border-b bg-card" role="tablist" aria-label="Assistant">
               {TABS.map((t) => {
                 const Icon = t.config.icon;
                 const isActive = t.key === activeTab;
                 return (
                   <button
                     key={t.key}
+                    role="tab"
+                    aria-selected={isActive}
                     onClick={() => setActiveTab(t.key)}
                     className={`flex flex-1 items-center justify-center gap-1.5 px-2 py-2.5 text-xs font-semibold transition-colors ${
                       isActive
-                        ? 'border-b-[3px] border-[hsl(var(--gold))] text-[hsl(var(--forest))] bg-[hsl(var(--gold))]/10'
+                        ? 'border-b-[3px] border-[hsl(var(--gold))] bg-[hsl(var(--gold))]/10 text-[hsl(var(--forest))]'
                         : 'border-b-[3px] border-transparent text-muted-foreground hover:text-[hsl(var(--forest))]'
                     }`}
                   >

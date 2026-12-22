@@ -56,23 +56,48 @@ function RiskColumn({
 export function RiskBoard({ employees }: { employees: Employee[] }) {
   const critical = employees.filter((e) => e.status === 'crit');
   const optimal = employees.filter((e) => e.status === 'opt');
+  const flagged = employees.filter((e) => e.issues.length > 0);
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row">
-      <RiskColumn
-        title={STATUS_LABEL.crit}
-        icon={<AlertTriangle className="size-4 text-destructive" />}
-        accentClass="text-destructive"
-        borderClass="border-destructive/30 bg-destructive/5"
-        employees={critical}
-      />
-      <RiskColumn
-        title={STATUS_LABEL.opt}
-        icon={<ShieldCheck className="size-4 text-emerald-600" />}
-        accentClass="text-emerald-600"
-        borderClass="border-emerald-500/30 bg-emerald-50"
-        employees={optimal}
-      />
+    <div className="space-y-4">
+      {flagged.length > 0 && (
+        <div
+          role="status"
+          className="rounded-lg border border-[hsl(var(--warning))]/40 bg-[hsl(var(--warning))]/10 p-4"
+        >
+          <p className="flex items-center gap-2 text-sm font-bold">
+            <AlertTriangle className="size-4 text-[hsl(var(--warning))]" />
+            Data-quality warnings ({flagged.length})
+          </p>
+          <ul className="mt-2 max-h-48 space-y-1.5 overflow-y-auto pr-2 text-xs">
+            {flagged.map((e) => (
+              <li key={e.id} className="text-muted-foreground">
+                <span className="font-semibold text-foreground">
+                  {e.name || 'Unnamed'} ({e.employeeId || e.id})
+                </span>
+                : {e.issues.join(' ')}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="flex flex-col gap-4 sm:flex-row">
+        <RiskColumn
+          title={STATUS_LABEL.crit}
+          icon={<AlertTriangle className="size-4 text-destructive" />}
+          accentClass="text-destructive"
+          borderClass="border-destructive/30 bg-destructive/5"
+          employees={critical}
+        />
+        <RiskColumn
+          title={STATUS_LABEL.opt}
+          icon={<ShieldCheck className="size-4 text-[hsl(var(--success))]" />}
+          accentClass="text-[hsl(var(--success))]"
+          borderClass="border-[hsl(var(--success))]/30 bg-[hsl(var(--success))]/5"
+          employees={optimal}
+        />
+      </div>
     </div>
   );
 }

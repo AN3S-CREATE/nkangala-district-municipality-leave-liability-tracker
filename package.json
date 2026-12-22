@@ -1,0 +1,27 @@
+{
+  "name": "nkangala-leave-liability-tooling",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local quality tooling (tests + typecheck) for the NKANGALA leave liability tracker. The app itself is in apps/default.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc -p tsconfig.logic.json",
+    "check:syntax": "node tools/check-syntax.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.18",
+    "@types/papaparse": "^5.3.14",
+    "@vitest/coverage-v8": "^4.0.17",
+    "esbuild": "^0.27.7",
+    "papaparse": "^5.4.1",
+    "typescript": "^5.4.5",
+    "vitest": "^4.0.17",
+    "zustand": "^4.5.5"
+  }
+}

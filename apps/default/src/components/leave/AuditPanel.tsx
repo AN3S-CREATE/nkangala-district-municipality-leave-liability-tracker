@@ -28,8 +28,9 @@ export function AuditPanel({
         </div>
         <Button
           onClick={onRunAudit}
-          disabled={isAuditing}
-          className="shrink-0 bg-[hsl(var(--gold))] font-bold text-black shadow-md hover:bg-[hsl(var(--gold-hover))]"
+          disabled={isAuditing || summary.employeesCount === 0}
+          title={summary.employeesCount === 0 ? 'Add employees before running an audit' : undefined}
+          className="shrink-0 bg-[hsl(var(--gold))] font-bold text-[hsl(var(--gold-foreground))] shadow-md hover:bg-[hsl(var(--gold-hover))]"
         >
           {isAuditing ? (
             <Loader2 className="size-4 animate-spin" />
@@ -44,10 +45,10 @@ export function AuditPanel({
           {summary.topFive.map((e, idx) => (
             <div
               key={e.id}
-              className="flex items-center justify-between rounded-lg border bg-white px-4 py-3 shadow-sm transition-shadow hover:shadow-md"
+              className="flex items-center justify-between rounded-lg border bg-card px-4 py-3 shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="flex items-center gap-3">
-                <Badge className={`font-mono font-bold ${idx === 0 ? 'bg-[hsl(var(--gold))] text-black' : 'bg-muted text-muted-foreground'}`}>
+                <Badge className={`font-mono font-bold ${idx === 0 ? 'bg-[hsl(var(--gold))] text-[hsl(var(--gold-foreground))]' : 'bg-muted text-muted-foreground'}`}>
                   #{idx + 1}
                 </Badge>
                 <div>
@@ -55,7 +56,13 @@ export function AuditPanel({
                   <p className="text-xs text-muted-foreground">{e.employeeId}</p>
                 </div>
               </div>
-              <span className="font-extrabold text-destructive">{formatZAR(e.liabilityZar)}</span>
+              <span
+                className={`font-extrabold ${
+                  e.status === 'crit' ? 'text-destructive' : 'text-[hsl(var(--success))]'
+                }`}
+              >
+                {formatZAR(e.liabilityZar)}
+              </span>
             </div>
           ))}
           {summary.topFive.length === 0 && (
@@ -65,7 +72,7 @@ export function AuditPanel({
           )}
         </div>
 
-        <div className="mt-6 rounded-lg border bg-white p-4">
+        <div className="mt-6 rounded-lg border bg-card p-4">
           <p className="mb-3 text-sm font-bold uppercase tracking-wider text-[hsl(var(--forest))]">
             Liability by Cost Centre / Division
           </p>

@@ -1,9 +1,9 @@
 /* Tailwind CSS v3 */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap');
 
 @layer base {
   :root {
@@ -62,12 +62,22 @@
 
     /* Custom municipal tokens */
     --topbar-green: 86 55% 45%;
-    --topbar-green-foreground: 0 0% 100%;
+    /* Dark text on the bright olive-green bar: white would be ~2.5:1 (fails AA). */
+    --topbar-green-foreground: 0 0% 10%;
     --gold: 42 82% 50%;
     --gold-hover: 42 82% 45%;
+    --gold-foreground: 0 0% 10%;
     --forest-dark: 145 55% 18%;
     --forest: 145 55% 24%;
     --forest-light: 145 40% 35%;
+    --forest-foreground: 0 0% 100%;
+
+    /* Semantic status + overlay tokens (used instead of raw palette classes) */
+    --success: 145 60% 30%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 90% 42%;
+    --warning-foreground: 0 0% 10%;
+    --scrim: 0 0% 0%;
 
     font-family: 'Open Sans', system-ui, -apple-system, sans-serif;
   }
@@ -114,13 +124,21 @@
     --sidebar-border: 145 8% 15%;
     --sidebar-ring: 145 50% 45%;
 
-    --topbar-green: 86 45% 35%;
+    --topbar-green: 86 45% 28%;
     --topbar-green-foreground: 0 0% 100%;
     --gold: 42 82% 50%;
     --gold-hover: 42 82% 42%;
+    --gold-foreground: 0 0% 10%;
     --forest-dark: 145 40% 14%;
     --forest: 145 50% 40%;
     --forest-light: 145 45% 50%;
+    --forest-foreground: 0 0% 100%;
+
+    --success: 145 55% 50%;
+    --success-foreground: 145 30% 8%;
+    --warning: 42 90% 55%;
+    --warning-foreground: 0 0% 10%;
+    --scrim: 0 0% 0%;
   }
 }
 
@@ -138,7 +156,7 @@
 .genesis__spinner-container {
   position: fixed;
   inset: 0;
-  background: #000000;
+  background: hsl(var(--background));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -149,7 +167,7 @@
   width: 20px;
   height: 20px;
   border: 1.5px solid transparent;
-  border-top: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-top: 1.5px solid hsl(var(--foreground) / 0.6);
   border-radius: 50%;
   animation: genesis__spin 1s linear infinite;
 }

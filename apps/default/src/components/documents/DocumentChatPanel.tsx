@@ -96,11 +96,17 @@ function ActiveChat({ chat }: { chat: ReturnType<typeof createAgentChat> }) {
   const hasMessages = messages.length > 0;
 
   const handleSend = async (text: string) => {
-    await chat.sendMessage({
-      id: ulid(),
-      role: 'user',
-      parts: [{ type: 'text', text }],
-    });
+    if (text.trim() === '' || isSending) return;
+    try {
+      await chat.sendMessage({
+        id: ulid(),
+        role: 'user',
+        parts: [{ type: 'text', text }],
+      });
+    } catch {
+      // The chat surface renders `status`/stream errors; swallow here so a
+      // failed send never becomes an unhandled promise rejection.
+    }
   };
 
   return (
@@ -123,15 +129,15 @@ function ActiveChat({ chat }: { chat: ReturnType<typeof createAgentChat> }) {
       {!hasMessages && (
         <div className="px-4 pb-2">
           <Suggestions>
-            <Suggestion suggestion="Review my documents for gaps" onClick={handleSend} />
-            <Suggestion suggestion="Check for compliance risks" onClick={handleSend} />
-            <Suggestion suggestion="Suggest improvements" onClick={handleSend} />
+            <Suggestion suggestion="Review my documents for gaps" onClick={(text) => void handleSend(text)} />
+            <Suggestion suggestion="Check for compliance risks" onClick={(text) => void handleSend(text)} />
+            <Suggestion suggestion="Suggest improvements" onClick={(text) => void handleSend(text)} />
           </Suggestions>
         </div>
       )}
 
       <div className="border-t p-3">
-        <PromptInput onSubmit={({ text }) => handleSend(text)}>
+        <PromptInput onSubmit={({ text }) => void handleSend(text ?? '')}>
           <PromptInputTextarea placeholder="Ask about your documents..." />
           <PromptInputFooter>
             <PromptInputSubmit status={status} />
@@ -163,9 +169,9 @@ export function DocumentChatPanel({ agentId, agentName, collapsed = false }: Doc
   if (collapsed) {
     return (
       <button
-        onClick={handleStartChat}
+        onClick={() => void handleStartChat()}
         disabled={isStarting}
-        className="flex size-10 items-center justify-center rounded-full bg-[hsl(var(--gold))] text-black shadow-lg hover:bg-[hsl(var(--gold-hover))] disabled:opacity-50"
+        className="flex size-10 items-center justify-center rounded-full bg-[hsl(var(--gold))] text-[hsl(var(--gold-foreground))] shadow-lg hover:bg-[hsl(var(--gold-hover))] disabled:opacity-50"
         aria-label={`Chat with ${agentName}`}
       >
         {isStarting ? <Loader2 className="size-5 animate-spin" /> : <MessageCircle className="size-5" />}
@@ -198,7 +204,7 @@ export function DocumentChatPanel({ agentId, agentName, collapsed = false }: Doc
                 <p className="text-sm font-medium">Could not start chat</p>
                 <p className="mt-1 text-xs text-muted-foreground">{error}</p>
               </div>
-              <Button variant="outline" size="sm" onClick={handleStartChat} disabled={isStarting}>
+              <Button variant="outline" size="sm" onClick={() => void handleStartChat()} disabled={isStarting}>
                 {isStarting && <Loader2 className="mr-2 size-3 animate-spin" />}
                 Retry
               </Button>
@@ -214,7 +220,7 @@ export function DocumentChatPanel({ agentId, agentName, collapsed = false }: Doc
                   I can review documents, find gaps, and suggest improvements
                 </p>
               </div>
-              <Button onClick={handleStartChat} disabled={isStarting} size="sm" className="bg-[hsl(var(--forest))] font-bold text-white hover:bg-[hsl(var(--forest-dark))]">
+              <Button onClick={() => void handleStartChat()} disabled={isStarting} size="sm" className="bg-[hsl(var(--forest))] font-bold text-[hsl(var(--forest-foreground))] hover:bg-[hsl(var(--forest-dark))]">
                 {isStarting && <Loader2 className="mr-2 size-3 animate-spin" />}
                 Start a conversation
               </Button>

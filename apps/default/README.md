@@ -1,3 +1,10 @@
+# NKANGALA Leave Liability Tracker
+
+App-specific documentation lives in the repository root: `README.md`,
+`docs/ARCHITECTURE.md`, `docs/DOMAIN.md`, `docs/SECURITY.md`,
+`docs/OPERATIONS.md` and `docs/TESTING.md`. The chapters below document the
+Genesis base template this app is built on.
+
 # Genesis Base Template v2
 
 React 18 + TypeScript + Tailwind CSS 3 + Radix. Every Genesis app starts from

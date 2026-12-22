@@ -1,6 +1,8 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Building2, RefreshCw } from 'lucide-react';
+import { getGenesisAppLifecycleLogger } from '@/lib/genesis';
+import { logger } from '@/lib/logger';
 
 interface Props {
   children: ReactNode;
@@ -23,15 +25,18 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('[ErrorBoundary] Uncaught render error:', error, info.componentStack);
+    logger.error('Uncaught render error', { error, componentStack: info.componentStack });
   }
 
   render() {
     if (this.state.hasError) {
       if (this.props.fallback) return this.props.fallback;
 
+      // Raw errors are for builders in preview only; end users get friendly copy.
+      const showTechnical = getGenesisAppLifecycleLogger() != null;
+
       return (
-        <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background p-6">
+        <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background p-6" role="alert">
           <div className="flex size-16 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
             <Building2 className="size-8" />
           </div>
@@ -40,10 +45,10 @@ export class ErrorBoundary extends Component<Props, State> {
             <p className="max-w-sm text-sm text-muted-foreground">
               An unexpected error occurred. Please try reloading the page.
             </p>
-            {this.state.error && (
-              <p className="max-w-md break-all rounded-lg border bg-muted/50 p-3 text-xs font-mono text-muted-foreground">
+            {showTechnical && this.state.error && (
+              <pre className="max-w-md overflow-auto rounded-lg border bg-muted/50 p-3 text-left text-xs font-mono text-muted-foreground">
                 {this.state.error.message}
-              </p>
+              </pre>
             )}
           </div>
           <Button

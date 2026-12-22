@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["apps/default/src/*"]
+    }
+  },
+  "include": [
+    "apps/default/src/lib/leaveLogic.ts",
+    "apps/default/src/lib/csv.ts",
+    "apps/default/src/lib/date.ts",
+    "apps/default/src/lib/logger.ts",
+    "apps/default/src/lib/userFacingError.ts",
+    "apps/default/src/lib/__tests__/leaveLogic.test.ts",
+    "apps/default/src/lib/__tests__/csv.test.ts",
+    "vitest.config.ts"
+  ]
+}

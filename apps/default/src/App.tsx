@@ -3,11 +3,13 @@ import { Toaster } from '@/components/ui/sonner';
 import { toast } from 'sonner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Plus, Upload, Download, Building2, RefreshCw, FileText, LogOut, LogIn, Shield, AlertTriangle, X, Phone, Clock, Search, Facebook, Twitter, Youtube } from 'lucide-react';
+import { AlertTriangle, Building2, Download, Plus, Upload, X } from 'lucide-react';
 import { GenesisAuth } from '@/lib/genesis-auth';
 import { useAuth } from 'react-oidc-context';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { AppHeader, type MainNavId } from '@/components/layout/AppHeader';
+import { AuthErrorScreen, AuthLoadingScreen, SignInScreen } from '@/components/auth/AuthScreens';
+import { useGlobalErrorLogging } from '@/hooks/use-global-error-logging';
 
 import { useLedgerStore } from '@/store/useLedgerStore';
 import { KpiCards } from '@/components/leave/KpiCards';
@@ -16,15 +18,20 @@ import { RiskBoard } from '@/components/leave/RiskBoard';
 import { AuditPanel } from '@/components/leave/AuditPanel';
 import { EmployeeFormDialog } from '@/components/leave/EmployeeFormDialog';
 import { CsvImportDialog } from '@/components/leave/CsvImportDialog';
+import { DeleteEmployeeDialog } from '@/components/leave/DeleteEmployeeDialog';
+import { ExportCsvDialog } from '@/components/leave/ExportCsvDialog';
+import { PrivacyNoticeDialog } from '@/components/leave/PrivacyNoticeDialog';
 import { AgentChatPanel } from '@/components/leave/AgentChatPanel';
-import { ThemeToggle } from '@/components/leave/ThemeToggle';
 import { DocumentWorkspace } from '@/components/documents/DocumentWorkspace';
 import { exportEmployeesToCsv, downloadCsv } from '@/lib/csv';
-import type { Employee } from '@/lib/leaveLogic';
-import type { EmployeeInput } from '@/lib/employeeData';
+import { logger } from '@/lib/logger';
+import { todayInSouthAfrica } from '@/lib/date';
+import { userFacingError } from '@/lib/userFacingError';
+import type { Employee, EmployeeInput } from '@/lib/leaveLogic';
 
 function ProtectedApp() {
   const auth = useAuth();
+  useGlobalErrorLogging();
   const ownerId = auth.user?.profile?.sub;
   const {
     employees,
@@ -34,6 +41,7 @@ function ProtectedApp() {
     isAuditing,
     lastAuditAt,
     fetchAll,
+    clearError,
     createEmployee,
     updateEmployee,
     deleteEmployee,
@@ -46,7 +54,10 @@ function ProtectedApp() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [csvOpen, setCsvOpen] = React.useState(false);
   const [deleteTarget, setDeleteTarget] = React.useState<Employee | null>(null);
-  const [activeMainNav, setActiveMainNav] = React.useState<string>('leave');
+  const [isDeleting, setIsDeleting] = React.useState(false);
+  const [exportOpen, setExportOpen] = React.useState(false);
+  const [privacyOpen, setPrivacyOpen] = React.useState(false);
+  const [activeMainNav, setActiveMainNav] = React.useState<MainNavId>('leave');
 
   React.useEffect(() => {
     document.title = 'NKANGALA District Municipality — Leave Liability';
@@ -71,6 +82,10 @@ function ProtectedApp() {
   };
 
   const handleSubmit = async (input: EmployeeInput) => {
+    if (!ownerId) {
+      toast.error('Your session is missing a user identifier. Please sign in again.');
+      throw new Error('Missing owner identifier');
+    }
     setIsSubmitting(true);
     try {
       if (editing) {
@@ -81,7 +96,9 @@ function ProtectedApp() {
         toast.success('Employee added');
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Failed to save employee');
+      logger.error('Employee save failed', { error: err });
+      toast.error(userFacingError(err, 'Failed to save employee'));
+      throw err;
     } finally {
       setIsSubmitting(false);
     }
@@ -89,214 +106,125 @@ function ProtectedApp() {
 
   const handleDeleteConfirmed = async () => {
     if (!deleteTarget) return;
+    setIsDeleting(true);
     try {
       await deleteEmployee(deleteTarget.id);
       toast.success('Employee removed');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Failed to delete employee');
+      logger.error('Employee delete failed', { error: err });
+      toast.error(userFacingError(err, 'Failed to delete employee'));
     } finally {
+      setIsDeleting(false);
       setDeleteTarget(null);
     }
   };
 
   const handleImport = async (rows: EmployeeInput[]) => {
+    if (!ownerId) {
+      return {
+        succeeded: 0,
+        failed: rows.length,
+        errors: ['Your session is missing a user identifier. Please sign in again.'],
+      };
+    }
     const result = await bulkImport(rows, ownerId);
     if (result.rejected) {
       toast.info('Import already in progress — hang tight, one run at a time.');
       return result;
     }
-    if (result.succeeded > 0) {
-      toast.success(`Imported ${result.succeeded} employee(s)`);
-    }
-    if (result.failed > 0) {
-      toast.error(`${result.failed} row(s) failed to import`);
-    }
+    if (result.succeeded > 0) toast.success(`Imported ${result.succeeded} employee(s)`);
+    if (result.failed > 0) toast.error(`${result.failed} row(s) failed to import`);
     return result;
   };
 
-  const handleExport = () => {
+  const handleExportConfirmed = () => {
     const csv = exportEmployeesToCsv(employees);
-    downloadCsv(`nkangala-leave-liability-${new Date().toISOString().slice(0, 10)}.csv`, csv);
+    downloadCsv(`nkangala-leave-liability-${todayInSouthAfrica()}.csv`, csv);
+    logger.info('Ledger exported to CSV', { employees: employees.length });
     toast.success('CSV exported — ready for local archiving');
+    setExportOpen(false);
   };
 
   const handleRunAudit = async () => {
-    const started = await runAudit();
-    if (!started) {
-      toast.info('Audit already in progress — hang tight, one run at a time.');
+    const outcome = await runAudit();
+    if (outcome.ok) {
+      toast.success('ZAR Liability Audit dispatched — executive summary will be logged shortly');
       return;
     }
-    toast.success('ZAR Liability Audit dispatched — executive summary will be logged shortly');
+    switch (outcome.reason) {
+      case 'duplicate':
+        toast.info('Audit already in progress — hang tight, one run at a time.');
+        break;
+      case 'empty':
+        toast.info('Add at least one employee before running the ZAR audit.');
+        break;
+      case 'negative':
+        toast.error('Net liability is negative. Correct the flagged leave balances before auditing.');
+        break;
+      case 'failed':
+        // The store surfaces a user-facing error banner + toast.
+        break;
+    }
   };
 
-  const userDisplayName = auth.user?.profile?.name ?? auth.user?.profile?.preferred_username ?? auth.user?.profile?.email ?? 'Municipality Officer';
+  const handleSignOut = async () => {
+    try {
+      await auth.signoutRedirect();
+    } catch (err) {
+      logger.error('Sign-out failed', { error: err });
+      toast.error('Could not sign out. Please close this browser tab.');
+    }
+  };
 
-  const hasErrorBanner = error !== null;
-
-  const mainNavItems = [
-    { id: 'leave', label: 'Leave Liability', icon: Building2 },
-    { id: 'documents', label: 'Document Workspace', icon: FileText },
-  ];
+  const userDisplayName =
+    auth.user?.profile?.name ??
+    auth.user?.profile?.preferred_username ??
+    auth.user?.profile?.email ??
+    'Municipality Officer';
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* ===== TOP UTILITY BAR (bright olive-green) ===== */}
-      <div className="bg-[hsl(var(--topbar-green))] text-[hsl(var(--topbar-green-foreground))]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs font-medium sm:px-6">
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="flex items-center gap-1.5">
-              <Phone className="size-3" />
-              <span>013 243 2253</span>
-            </span>
-            <span className="hidden items-center gap-1.5 sm:flex">
-              <Clock className="size-3" />
-              <span>Mon-Fri: 08:00 — 16:00</span>
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1.5">
-              <Shield className="size-3" />
-              <span className="hidden sm:inline">{userDisplayName}</span>
-            </span>
-            <span className="mx-1 hidden h-4 w-px bg-white/30 sm:block" />
-            <div className="flex items-center gap-0.5">
-              <a href="#" className="flex size-6 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-white/25" aria-label="Facebook">
-                <Facebook className="size-3" />
-              </a>
-              <a href="#" className="flex size-6 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-white/25" aria-label="Twitter">
-                <Twitter className="size-3" />
-              </a>
-              <a href="#" className="flex size-6 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-white/25" aria-label="YouTube">
-                <Youtube className="size-3" />
-              </a>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </div>
+      <a
+        href="#main-content"
+        className="sr-only z-50 rounded bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+      >
+        Skip to main content
+      </a>
 
-      {/* ===== MAIN HEADER (white with municipal crest + nav) ===== */}
-      <header className="sticky top-0 z-20 border-b bg-white shadow-sm">
-        <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3 sm:px-6">
-          {/* Logo / Crest area */}
-          <div className="flex shrink-0 items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-full bg-[hsl(var(--forest))] sm:size-11">
-              <Building2 className="size-5 text-white sm:size-6" />
-            </div>
-            <div className="hidden sm:block">
-              <p className="text-xs font-bold uppercase leading-tight tracking-wide text-[hsl(var(--forest))]">
-                NKANGALA District
-              </p>
-              <p className="text-[10px] font-semibold uppercase leading-tight tracking-wider text-muted-foreground">
-                Municipality
-              </p>
-              <p className="text-[9px] leading-tight text-muted-foreground/70">
-                HR — Leave Liability Provisioning
-              </p>
-            </div>
-          </div>
+      <AppHeader
+        userDisplayName={userDisplayName}
+        activeNav={activeMainNav}
+        onNavChange={setActiveMainNav}
+        onRefresh={() => void fetchAll()}
+        isRefreshing={isLoading}
+        onSignOut={() => void handleSignOut()}
+        onOpenPrivacy={() => setPrivacyOpen(true)}
+      />
 
-          {/* Main Navigation */}
-          <nav className="hidden flex-1 items-center gap-1 md:flex">
-            {mainNavItems.map((item) => {
-              const isActive = activeMainNav === item.id;
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveMainNav(item.id)}
-                  className={`flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-all duration-200 ${
-                    isActive
-                      ? 'bg-[hsl(var(--gold))] text-black shadow-sm'
-                      : 'text-foreground hover:bg-[hsl(var(--gold))]/15 hover:text-[hsl(var(--forest))]'
-                  }`}
-                >
-                  <Icon className="size-3.5" />
-                  {item.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Right actions */}
-          <div className="ml-auto flex items-center gap-1.5">
-            <div className="hidden text-xs text-muted-foreground sm:block">
-              <span className="font-medium text-[hsl(var(--forest))]">District of Excellence</span>
-            </div>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => void fetchAll()}
-              aria-label="Refresh data"
-              className="text-muted-foreground hover:text-[hsl(var(--forest))]"
-            >
-              <RefreshCw className={`size-4 ${isLoading ? 'animate-spin' : ''}`} />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="bg-[hsl(var(--forest))] text-white hover:bg-[hsl(var(--forest-dark))]"
-              aria-label="Search"
-            >
-              <Search className="size-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => auth.signoutRedirect()}
-              aria-label="Sign out"
-              className="text-muted-foreground hover:text-destructive"
-            >
-              <LogOut className="size-4" />
-            </Button>
-          </div>
-        </div>
-
-        {/* Mobile tabs row */}
-        <div className="flex border-t md:hidden">
-          {mainNavItems.map((item) => {
-            const isActive = activeMainNav === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setActiveMainNav(item.id)}
-                className={`flex-1 py-2.5 text-center text-xs font-semibold transition-colors ${
-                  isActive
-                    ? 'border-b-2 border-[hsl(var(--gold))] bg-[hsl(var(--gold))]/10 text-[hsl(var(--forest))]'
-                    : 'text-muted-foreground'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </div>
-      </header>
-
-      {/* ===== ERROR BANNER ===== */}
-      {hasErrorBanner && (
-        <div className="flex items-start gap-3 border-b border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+      {error != null && (
+        <div
+          role="alert"
+          className="flex items-start gap-3 border-b border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive"
+        >
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
           <div className="flex-1">
-            <p className="font-medium">Data loading error</p>
+            <p className="font-medium">Unable to complete the request</p>
             <p className="text-xs text-muted-foreground">{error}</p>
           </div>
           <Button
             variant="ghost"
             size="icon"
             className="size-6 shrink-0"
-            onClick={() => void fetchAll()}
-            aria-label="Retry loading data"
+            onClick={clearError}
+            aria-label="Dismiss error"
           >
             <X className="size-3.5" />
           </Button>
         </div>
       )}
 
-      {/* ===== MAIN CONTENT ===== */}
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
-        {/* Page breadcrumb bar */}
-        <div className="flex items-center gap-2 rounded-lg bg-[hsl(var(--muted))] px-4 py-2.5 text-xs text-muted-foreground">
+      <main id="main-content" className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+        <div className="flex items-center gap-2 rounded-lg bg-muted px-4 py-2.5 text-xs text-muted-foreground">
           <Building2 className="size-3" />
           <span>/</span>
           <span className="font-semibold text-[hsl(var(--forest))]">HR Leave Liability Provisioning</span>
@@ -308,27 +236,53 @@ function ProtectedApp() {
           <div className="space-y-6">
             <KpiCards summary={summary} isLoading={isLoading && employees.length === 0} />
 
-            {/* Action bar */}
-            <div className="flex flex-wrap items-center gap-2 rounded-lg bg-white p-3 shadow-sm border">
-              <Button onClick={handleAdd} className="bg-[hsl(var(--forest))] hover:bg-[hsl(var(--forest-dark))] text-white">
+            <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-card p-3 shadow-sm">
+              <Button
+                onClick={handleAdd}
+                className="bg-[hsl(var(--forest))] text-[hsl(var(--forest-foreground))] hover:bg-[hsl(var(--forest-dark))]"
+              >
                 <Plus className="size-4" />
                 Add Employee
               </Button>
-              <Button variant="outline" onClick={() => setCsvOpen(true)} className="border-[hsl(var(--forest))]/30 text-[hsl(var(--forest))] hover:bg-[hsl(var(--forest))]/5">
+              <Button
+                variant="outline"
+                onClick={() => setCsvOpen(true)}
+                className="border-[hsl(var(--forest))]/30 text-[hsl(var(--forest))] hover:bg-[hsl(var(--forest))]/5"
+              >
                 <Upload className="size-4" />
                 Import CSV
               </Button>
-              <Button variant="outline" onClick={handleExport} disabled={employees.length === 0} className="border-[hsl(var(--gold))]/40 text-foreground hover:bg-[hsl(var(--gold))]/10">
+              <Button
+                variant="outline"
+                onClick={() => setExportOpen(true)}
+                disabled={employees.length === 0}
+                className="border-[hsl(var(--gold))]/40 text-foreground hover:bg-[hsl(var(--gold))]/10"
+              >
                 <Download className="size-4" />
                 Export CSV
               </Button>
             </div>
 
             <Tabs defaultValue="table" className="w-full">
-              <TabsList className="bg-[hsl(var(--muted))] p-1">
-                <TabsTrigger value="table" className="data-[state=active]:bg-[hsl(var(--gold))] data-[state=active]:text-black data-[state=active]:shadow-sm">Master Table</TabsTrigger>
-                <TabsTrigger value="risk" className="data-[state=active]:bg-[hsl(var(--gold))] data-[state=active]:text-black data-[state=active]:shadow-sm">Risk Dashboard</TabsTrigger>
-                <TabsTrigger value="audit" className="data-[state=active]:bg-[hsl(var(--gold))] data-[state=active]:text-black data-[state=active]:shadow-sm">ZAR Audit</TabsTrigger>
+              <TabsList className="bg-muted p-1">
+                <TabsTrigger
+                  value="table"
+                  className="data-[state=active]:bg-[hsl(var(--gold))] data-[state=active]:text-[hsl(var(--gold-foreground))] data-[state=active]:shadow-sm"
+                >
+                  Master Table
+                </TabsTrigger>
+                <TabsTrigger
+                  value="risk"
+                  className="data-[state=active]:bg-[hsl(var(--gold))] data-[state=active]:text-[hsl(var(--gold-foreground))] data-[state=active]:shadow-sm"
+                >
+                  Risk Dashboard
+                </TabsTrigger>
+                <TabsTrigger
+                  value="audit"
+                  className="data-[state=active]:bg-[hsl(var(--gold))] data-[state=active]:text-[hsl(var(--gold-foreground))] data-[state=active]:shadow-sm"
+                >
+                  ZAR Audit
+                </TabsTrigger>
               </TabsList>
 
               <TabsContent value="table" className="mt-4">
@@ -366,26 +320,25 @@ function ProtectedApp() {
         onSubmit={handleSubmit}
         isSubmitting={isSubmitting}
       />
-      <CsvImportDialog open={csvOpen} onOpenChange={setCsvOpen} onImport={handleImport} />
-
-      {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-sm rounded-lg border bg-background p-5 shadow-xl">
-            <h2 className="font-semibold">Remove {deleteTarget.name}?</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              This permanently removes the employee from the leave ledger. This cannot be undone.
-            </p>
-            <div className="mt-4 flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setDeleteTarget(null)}>
-                Cancel
-              </Button>
-              <Button variant="destructive" onClick={() => void handleDeleteConfirmed()}>
-                Remove
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <CsvImportDialog
+        open={csvOpen}
+        onOpenChange={setCsvOpen}
+        onImport={handleImport}
+        existingEmployeeIds={employees.map((e) => e.employeeId)}
+      />
+      <DeleteEmployeeDialog
+        target={deleteTarget}
+        isDeleting={isDeleting}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => void handleDeleteConfirmed()}
+      />
+      <ExportCsvDialog
+        open={exportOpen}
+        employeeCount={employees.length}
+        onOpenChange={setExportOpen}
+        onConfirm={handleExportConfirmed}
+      />
+      <PrivacyNoticeDialog open={privacyOpen} onOpenChange={setPrivacyOpen} />
 
       <AgentChatPanel />
     </div>
@@ -393,143 +346,43 @@ function ProtectedApp() {
 }
 
 /**
- * Auth gate — shows a branded loading screen while the OIDC session is
- * initializing. Three states:
- *   1. Loading   — OIDC discovery in progress
- *   2. Error     — discovery failed (auth not configured in app settings)
- *   3. Signed-in — ProtectedApp
- *
- * The sign-in prompt is handled natively by the OIDC provider redirect;
- * we render nothing special for the unauthenticated state — the provider
- * auto-redirects to the hosted login page.
+ * Auth gate: branded loading, error, sign-in and signed-in states.
+ * The sign-in prompt is handled natively by the OIDC provider redirect.
  */
 function AuthGate() {
   const auth = useAuth();
-  const isLoading = auth.isLoading;
-  const hasError = auth.error !== undefined;
 
   React.useEffect(() => {
     document.title = 'NKANGALA District Municipality — Leave Liability';
   }, []);
 
-  if (isLoading) {
+  const signIn = () => {
+    auth.signinRedirect().catch((err: unknown) => {
+      logger.error('Sign-in redirect failed', { error: err });
+      toast.error('Could not start sign-in. Please try again.');
+    });
+  };
+
+  React.useEffect(() => {
+    if (auth.error !== undefined) logger.error('OIDC error', { error: auth.error });
+  }, [auth.error]);
+
+  if (auth.isLoading) return <AuthLoadingScreen />;
+
+  if (auth.error !== undefined) {
+    const errMsg = auth.error instanceof Error ? auth.error.message : String(auth.error);
     return (
-      <div className="flex min-h-screen flex-col bg-[hsl(var(--background))]">
-        <div className="bg-[hsl(var(--topbar-green))] px-4 py-2">
-          <div className="mx-auto flex max-w-7xl items-center gap-2 text-xs text-white">
-            <Phone className="size-3" />
-            <span>013 243 2253</span>
-          </div>
-        </div>
-        <div className="flex flex-1 flex-col items-center justify-center gap-6 p-6">
-          <div className="flex size-20 items-center justify-center rounded-full bg-[hsl(var(--forest))] shadow-lg">
-            <Building2 className="size-10 text-white" />
-          </div>
-          <div className="space-y-3 text-center">
-            <h1 className="text-2xl font-extrabold text-[hsl(var(--forest))]">
-              NKANGALA District Municipality
-            </h1>
-            <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              District of Excellence & Climate Smart Innovation
-            </p>
-            <div className="flex justify-center gap-1 pt-4">
-              <Skeleton className="h-2 w-20 rounded-full" />
-              <Skeleton className="h-2 w-14 rounded-full" />
-              <Skeleton className="h-2 w-24 rounded-full" />
-            </div>
-          </div>
-        </div>
-      </div>
+      <AuthErrorScreen
+        message={errMsg}
+        onRetry={() => {
+          void auth.removeUser();
+          signIn();
+        }}
+      />
     );
   }
 
-  if (hasError) {
-    const errMsg =
-      auth.error instanceof Error ? auth.error.message : String(auth.error);
-    return (
-      <div className="flex min-h-screen flex-col bg-[hsl(var(--background))]">
-        <div className="bg-[hsl(var(--topbar-green))] px-4 py-2">
-          <div className="mx-auto flex max-w-7xl items-center gap-2 text-xs text-white">
-            <Phone className="size-3" />
-            <span>013 243 2253</span>
-          </div>
-        </div>
-        <div className="flex flex-1 flex-col items-center justify-center gap-6 p-6">
-          <div className="flex size-20 items-center justify-center rounded-full bg-destructive/20 shadow-lg">
-            <AlertTriangle className="size-10 text-destructive" />
-          </div>
-          <div className="space-y-2 text-center">
-            <h1 className="text-xl font-extrabold text-destructive">
-              Sign-in Error
-            </h1>
-            <p className="max-w-sm text-sm text-muted-foreground">
-              Authentication failed. This can happen after a new registration if the
-              session was not fully established.
-            </p>
-            <p className="max-w-sm rounded bg-muted px-3 py-2 text-xs text-muted-foreground font-mono break-all">
-              {errMsg}
-            </p>
-          </div>
-          <Button
-            onClick={() => {
-              void auth.removeUser();
-              void auth.signinRedirect();
-            }}
-            size="lg"
-            className="gap-2 bg-[hsl(var(--forest))] font-bold text-white shadow-md transition-all hover:bg-[hsl(var(--forest-dark))] hover:shadow-lg"
-          >
-            <RefreshCw className="size-4" />
-            Retry sign-in
-          </Button>
-          <p className="text-xs text-muted-foreground">
-            If this persists, contact your system administrator.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!auth.isAuthenticated) {
-    return (
-      <div className="flex min-h-screen flex-col bg-[hsl(var(--background))]">
-        <div className="bg-[hsl(var(--topbar-green))] px-4 py-2">
-          <div className="mx-auto flex max-w-7xl items-center gap-2 text-xs text-white">
-            <Phone className="size-3" />
-            <span>013 243 2253</span>
-            <span className="ml-4 hidden sm:inline">
-              <Clock className="mr-1 inline size-3" />
-              Mon-Fri: 08:00 — 16:00
-            </span>
-          </div>
-        </div>
-        <div className="flex flex-1 flex-col items-center justify-center gap-6 p-6">
-          <div className="flex size-20 items-center justify-center rounded-full bg-[hsl(var(--forest))] shadow-lg">
-            <Shield className="size-10 text-white" />
-          </div>
-          <div className="space-y-2 text-center">
-            <h1 className="text-2xl font-extrabold text-[hsl(var(--forest))]">
-              NKANGALA District Municipality
-            </h1>
-            <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              HR Leave Liability Provisioning
-            </p>
-            <p className="max-w-sm pt-2 text-sm text-muted-foreground">
-              This system contains confidential employee data protected under POPIA.
-              Please sign in to continue.
-            </p>
-          </div>
-          <Button
-            onClick={() => void auth.signinRedirect()}
-            size="lg"
-            className="gap-2 bg-[hsl(var(--gold))] font-bold text-black shadow-md transition-all hover:bg-[hsl(var(--gold-hover))] hover:shadow-lg"
-          >
-            <LogIn className="size-4" />
-            Sign in to continue
-          </Button>
-        </div>
-      </div>
-    );
-  }
+  if (!auth.isAuthenticated) return <SignInScreen onSignIn={signIn} />;
 
   return (
     <ErrorBoundary>

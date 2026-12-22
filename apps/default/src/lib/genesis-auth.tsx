@@ -44,6 +44,7 @@ export function GenesisAuth({ children }: { children: React.ReactNode }) {
       client_id="default"
       redirect_uri={`${origin}/`}
       scope="openid profile email"
+      automaticSilentRenew
       onSigninCallback={(_user) => {
         const cleanUrl = window.location.origin + window.location.pathname;
         window.history.replaceState(null, '', cleanUrl);
