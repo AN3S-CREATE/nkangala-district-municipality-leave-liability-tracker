@@ -125,7 +125,7 @@ describe('employee CRUD', () => {
   });
 
   it('addEmployee writes validated fields, derived values, text and owner', async () => {
-    vi.mocked(createNode).mockResolvedValue(undefined);
+    vi.mocked(createNode).mockResolvedValue('created-node-id');
     await addEmployee(
       {
         employeeId: ' EMP-010 ',

@@ -22,6 +22,12 @@ interface CacheEntry {
 const CACHE_TTL_MS = 60_000;
 const cache = new Map<string, CacheEntry>();
 
+// Any local write invalidates the short-lived read cache so document panels
+// never show pre-mutation rows after a flow or settings import.
+if (typeof window !== 'undefined') {
+  window.addEventListener('genesis-data-updated', () => cache.clear());
+}
+
 /** Test/debug helper: drop cached project rows. */
 export function clearProjectNodesCache(): void {
   cache.clear();
@@ -30,7 +36,7 @@ export function clearProjectNodesCache(): void {
 /**
  * Loads a Taskade project's rows through the authenticated gateway helper.
  *
- * The document panels previously called `fetch('/api/taskade/...')` directly,
+ * The document panels previously hand-rolled their own fetch calls,
  * which skipped the bearer id_token used for per-user row scoping and
  * duplicated loading/error/cancel logic four times. This hook is the single
  * data path for read-only project views.

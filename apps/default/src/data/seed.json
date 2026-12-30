@@ -1,0 +1,1747 @@
+{
+  "spaceId": "clr8slhpxirn8c7p",
+  "generatedAt": "2026-12-23T05:12:47.770Z",
+  "schemas": {
+    "5v8SA9vNtWTzuUvD": {
+      "@doc": {
+        "type": "string",
+        "displayName": "Document"
+      },
+      "@sev": {
+        "type": "Select",
+        "displayName": "Severity",
+        "options": {
+          "crit": {
+            "id": "crit",
+            "name": "🔴 Critical",
+            "color": "#DC2626"
+          },
+          "high": {
+            "id": "high",
+            "name": "🟠 High",
+            "color": "#F59E0B"
+          },
+          "med": {
+            "id": "med",
+            "name": "🟡 Medium",
+            "color": "#2563EB"
+          },
+          "low": {
+            "id": "low",
+            "name": "🟢 Low",
+            "color": "#10B981"
+          }
+        }
+      },
+      "@gap": {
+        "type": "string",
+        "displayName": "Gap Description"
+      },
+      "@sectn": {
+        "type": "string",
+        "displayName": "Section"
+      },
+      "@type": {
+        "type": "Select",
+        "displayName": "Gap Type",
+        "options": {
+          "missing": {
+            "id": "missing",
+            "name": "Missing Content",
+            "color": "#DC2626"
+          },
+          "outdate": {
+            "id": "outdate",
+            "name": "Outdated Reference",
+            "color": "#F59E0B"
+          },
+          "incons": {
+            "id": "incons",
+            "name": "Inconsistency",
+            "color": "#7C3AED"
+          },
+          "comply": {
+            "id": "comply",
+            "name": "Compliance Risk",
+            "color": "#4F46E5"
+          },
+          "clarity": {
+            "id": "clarity",
+            "name": "Clarity Issue",
+            "color": "#2563EB"
+          }
+        }
+      },
+      "@sugg": {
+        "type": "string",
+        "displayName": "Suggested Fix"
+      },
+      "@status": {
+        "type": "Select",
+        "displayName": "Resolution",
+        "options": {
+          "open": {
+            "id": "open",
+            "name": "Open",
+            "color": "#DC2626"
+          },
+          "inprog": {
+            "id": "inprog",
+            "name": "In Progress",
+            "color": "#F59E0B"
+          },
+          "resolved": {
+            "id": "resolved",
+            "name": "Resolved",
+            "color": "#10B981"
+          }
+        }
+      }
+    },
+    "768b18muzcAgSij3": {
+      "@domn": {
+        "type": "Select",
+        "displayName": "Domain",
+        "options": {
+          "legal": {
+            "id": "legal",
+            "name": "⚖️ Legal",
+            "color": "#4F46E5"
+          },
+          "finance": {
+            "id": "finance",
+            "name": "💰 Finance",
+            "color": "#059669"
+          },
+          "hr": {
+            "id": "hr",
+            "name": "👥 HR",
+            "color": "#D97706"
+          },
+          "ops": {
+            "id": "ops",
+            "name": "⚙️ Operations",
+            "color": "#DC2626"
+          },
+          "tech": {
+            "id": "tech",
+            "name": "💻 Technical",
+            "color": "#7C3AED"
+          },
+          "gen": {
+            "id": "gen",
+            "name": "🌐 General",
+            "color": "#2563EB"
+          }
+        }
+      },
+      "@instx": {
+        "type": "string",
+        "displayName": "System Instructions"
+      },
+      "@tone": {
+        "type": "string",
+        "displayName": "Tone"
+      },
+      "@activ": {
+        "type": "Select",
+        "displayName": "Active",
+        "options": {
+          "yes": {
+            "id": "yes",
+            "name": "✅ Active",
+            "color": "#10B981"
+          },
+          "no": {
+            "id": "no",
+            "name": "❌ Inactive",
+            "color": "#6B7280"
+          }
+        }
+      },
+      "@focus": {
+        "type": "string",
+        "displayName": "Focus Areas"
+      }
+    },
+    "fmH5r52F8bTY4Qob": {
+      "@adat1": {
+        "type": "DateTime",
+        "title": "Audit Date"
+      },
+      "@totl2": {
+        "type": "number",
+        "displayName": "Total Liability ZAR"
+      },
+      "@cnt3e": {
+        "type": "number",
+        "displayName": "Employees Count"
+      },
+      "@crt4c": {
+        "type": "number",
+        "displayName": "Critical Count"
+      },
+      "@sum5r": {
+        "type": "string",
+        "displayName": "Summary"
+      },
+      "@top6f": {
+        "type": "string",
+        "displayName": "Top 5 Employees"
+      }
+    },
+    "gi8iF34PT37HNDTA": {
+      "@phase": {
+        "type": "Select",
+        "displayName": "Phase",
+        "options": {
+          "p1": {
+            "id": "p1",
+            "name": "Phase 1 — Foundation",
+            "color": "#4A90D9"
+          },
+          "p2": {
+            "id": "p2",
+            "name": "Phase 2 — Side AI Core",
+            "color": "#7ED321"
+          },
+          "p3": {
+            "id": "p3",
+            "name": "Phase 3 — Deep Integration",
+            "color": "#F5A623"
+          },
+          "p4": {
+            "id": "p4",
+            "name": "Phase 4 — Polish & Ship",
+            "color": "#D0021B"
+          }
+        }
+      },
+      "@prio": {
+        "type": "Select",
+        "displayName": "Priority",
+        "options": {
+          "must": {
+            "id": "must",
+            "name": "Must Have",
+            "color": "#D0021B"
+          },
+          "should": {
+            "id": "should",
+            "name": "Should Have",
+            "color": "#F5A623"
+          },
+          "could": {
+            "id": "could",
+            "name": "Could Have",
+            "color": "#4A90D9"
+          }
+        }
+      },
+      "@status": {
+        "type": "Select",
+        "displayName": "Req Status",
+        "options": {
+          "draft": {
+            "id": "draft",
+            "name": "Draft",
+            "color": "#9B9B9B"
+          },
+          "approved": {
+            "id": "approved",
+            "name": "Approved",
+            "color": "#7ED321"
+          },
+          "done": {
+            "id": "done",
+            "name": "Implemented",
+            "color": "#4A90D9"
+          }
+        }
+      },
+      "@owner": {
+        "type": "string",
+        "displayName": "Owner"
+      },
+      "@notes": {
+        "type": "string",
+        "displayName": "Notes"
+      }
+    },
+    "KYSzCgTcurCdkYoE": {
+      "@domn": {
+        "type": "string",
+        "displayName": "Domain"
+      },
+      "@patrn": {
+        "type": "string",
+        "displayName": "Pattern / Lesson"
+      },
+      "@freq": {
+        "type": "number",
+        "displayName": "Frequency"
+      },
+      "@discv": {
+        "type": "DateTime",
+        "title": "Discovered"
+      },
+      "@status": {
+        "type": "Select",
+        "displayName": "Status",
+        "options": {
+          "active": {
+            "id": "active",
+            "name": "Active",
+            "color": "#10B981"
+          },
+          "superseded": {
+            "id": "superseded",
+            "name": "Superseded",
+            "color": "#F59E0B"
+          }
+        }
+      },
+      "@srcDoc": {
+        "type": "string",
+        "displayName": "Source Document"
+      }
+    },
+    "oQdvzJ6cBkCPCasG": {},
+    "qQEiUbSedm69y2S8": {
+      "@sts9h": {
+        "type": "Select",
+        "displayName": "Liability Status",
+        "options": {
+          "crit": {
+            "id": "crit",
+            "name": "🚨 Critical Debt",
+            "color": "#D0021B"
+          },
+          "opt": {
+            "id": "opt",
+            "name": "✅ Optimal",
+            "color": "#7ED321"
+          }
+        }
+      },
+      "@ownr1": {
+        "type": "string",
+        "displayName": "Owner ID"
+      },
+      "@cls6v": {
+        "type": "number",
+        "displayName": "Closing Bal"
+      },
+      "@prv1j": {
+        "type": "number",
+        "displayName": "Provisioning Liability ZAR"
+      },
+      "@opn4w": {
+        "type": "number",
+        "displayName": "Opening Bal"
+      },
+      "@tkn2m": {
+        "type": "number",
+        "displayName": "Less Taken"
+      },
+      "@acr8z": {
+        "type": "number",
+        "displayName": "Accrual Rate"
+      },
+      "@frf5p": {
+        "type": "number",
+        "displayName": "Less Forf / Payouts"
+      },
+      "@ccd9k": {
+        "type": "Select",
+        "displayName": "Cost Centre / Division",
+        "options": {
+          "mmo": {
+            "id": "mmo",
+            "name": "Office of the Municipal Manager",
+            "color": "#D0021B"
+          },
+          "cds": {
+            "id": "cds",
+            "name": "Corporate Services",
+            "color": "#4A90D9"
+          },
+          "bts": {
+            "id": "bts",
+            "name": "Budget & Treasury",
+            "color": "#F5A623"
+          },
+          "cs": {
+            "id": "cs",
+            "name": "Community Services",
+            "color": "#7ED321"
+          },
+          "ts": {
+            "id": "ts",
+            "name": "Technical Services",
+            "color": "#9013FE"
+          },
+          "ippd": {
+            "id": "ippd",
+            "name": "Infrastructure, Planning & Development",
+            "color": "#50E3C2"
+          },
+          "led": {
+            "id": "led",
+            "name": "Local Economic Development & Tourism",
+            "color": "#FF6F91"
+          }
+        }
+      },
+      "@e1d02": {
+        "type": "string",
+        "displayName": "Employee ID"
+      },
+      "@nam3x": {
+        "type": "string",
+        "displayName": "Employee Name"
+      },
+      "@rat7q": {
+        "type": "number",
+        "displayName": "Daily Rate ZAR"
+      }
+    },
+    "QWkTPc73ww2C8JDp": {
+      "@st4us": {
+        "type": "Select",
+        "displayName": "Status",
+        "options": {
+          "draft": {
+            "id": "draft",
+            "name": "📝 Draft",
+            "color": "#6B7280"
+          },
+          "review": {
+            "id": "review",
+            "name": "🔍 In Review",
+            "color": "#3B82F6"
+          },
+          "reviewed": {
+            "id": "reviewed",
+            "name": "✅ Reviewed",
+            "color": "#10B981"
+          },
+          "final": {
+            "id": "final",
+            "name": "🔒 Final",
+            "color": "#8B5CF6"
+          },
+          "archived": {
+            "id": "archived",
+            "name": "📦 Archived",
+            "color": "#9CA3AF"
+          }
+        }
+      },
+      "@domn1": {
+        "type": "Select",
+        "displayName": "Domain",
+        "options": {
+          "legal": {
+            "id": "legal",
+            "name": "⚖️ Legal",
+            "color": "#4F46E5"
+          },
+          "finance": {
+            "id": "finance",
+            "name": "💰 Finance",
+            "color": "#059669"
+          },
+          "hr": {
+            "id": "hr",
+            "name": "👥 HR",
+            "color": "#D97706"
+          },
+          "ops": {
+            "id": "ops",
+            "name": "⚙️ Operations",
+            "color": "#DC2626"
+          },
+          "tech": {
+            "id": "tech",
+            "name": "💻 Technical",
+            "color": "#7C3AED"
+          },
+          "policy": {
+            "id": "policy",
+            "name": "📋 Policy",
+            "color": "#2563EB"
+          },
+          "strategy": {
+            "id": "strategy",
+            "name": "🎯 Strategy",
+            "color": "#DB2777"
+          }
+        }
+      },
+      "@compl": {
+        "type": "number",
+        "displayName": "Completeness Score"
+      },
+      "@lstrv": {
+        "type": "DateTime",
+        "title": "Last Reviewed"
+      },
+      "@owner": {
+        "type": "string",
+        "displayName": "Owner"
+      },
+      "@versn": {
+        "type": "string",
+        "displayName": "Version"
+      },
+      "@docty": {
+        "type": "Select",
+        "displayName": "Document Type",
+        "options": {
+          "report": {
+            "id": "report",
+            "name": "Report",
+            "color": "#0891B2"
+          },
+          "policy": {
+            "id": "policy",
+            "name": "Policy",
+            "color": "#7C3AED"
+          },
+          "contract": {
+            "id": "contract",
+            "name": "Contract",
+            "color": "#DC2626"
+          },
+          "proposal": {
+            "id": "proposal",
+            "name": "Proposal",
+            "color": "#D97706"
+          },
+          "manual": {
+            "id": "manual",
+            "name": "Manual",
+            "color": "#059669"
+          },
+          "memo": {
+            "id": "memo",
+            "name": "Memo",
+            "color": "#6B7280"
+          }
+        }
+      },
+      "@prio9": {
+        "type": "Select",
+        "displayName": "Priority",
+        "options": {
+          "low": {
+            "id": "low",
+            "name": "Low",
+            "color": "#6B7280"
+          },
+          "med": {
+            "id": "med",
+            "name": "Medium",
+            "color": "#2563EB"
+          },
+          "high": {
+            "id": "high",
+            "name": "High",
+            "color": "#D97706"
+          },
+          "crit": {
+            "id": "crit",
+            "name": "Critical",
+            "color": "#DC2626"
+          }
+        }
+      }
+    },
+    "UAxXZgMSMecaF12o": {
+      "@evtyp": {
+        "type": "Select",
+        "displayName": "Evidence Type",
+        "options": {
+          "cite": {
+            "id": "cite",
+            "name": "Citation",
+            "color": "#3B82F6"
+          },
+          "data": {
+            "id": "data",
+            "name": "Data Point",
+            "color": "#059669"
+          },
+          "ref": {
+            "id": "ref",
+            "name": "Reference Doc",
+            "color": "#7C3AED"
+          },
+          "reg": {
+            "id": "reg",
+            "name": "Regulation",
+            "color": "#DC2626"
+          },
+          "case": {
+            "id": "case",
+            "name": "Case Law",
+            "color": "#D97706"
+          }
+        }
+      },
+      "@src": {
+        "type": "string",
+        "displayName": "Source"
+      },
+      "@linkd": {
+        "type": "string",
+        "displayName": "Linked Document"
+      },
+      "@confd": {
+        "type": "Select",
+        "displayName": "Confidence",
+        "options": {
+          "hi": {
+            "id": "hi",
+            "name": "High",
+            "color": "#10B981"
+          },
+          "med": {
+            "id": "med",
+            "name": "Medium",
+            "color": "#F59E0B"
+          },
+          "lo": {
+            "id": "lo",
+            "name": "Low",
+            "color": "#EF4444"
+          }
+        }
+      },
+      "@added": {
+        "type": "DateTime",
+        "title": "Date Added"
+      }
+    },
+    "wtQagNdP1BqiyUXL": {
+      "@docId": {
+        "type": "string",
+        "displayName": "Document"
+      },
+      "@evnt": {
+        "type": "Select",
+        "displayName": "Event",
+        "options": {
+          "edit": {
+            "id": "edit",
+            "name": "Edit",
+            "color": "#3B82F6"
+          },
+          "review": {
+            "id": "review",
+            "name": "Review",
+            "color": "#10B981"
+          },
+          "flag": {
+            "id": "flag",
+            "name": "Flag Raised",
+            "color": "#F59E0B"
+          },
+          "score": {
+            "id": "score",
+            "name": "Score Change",
+            "color": "#7C3AED"
+          },
+          "final": {
+            "id": "final",
+            "name": "Finalized",
+            "color": "#8B5CF6"
+          }
+        }
+      },
+      "@score": {
+        "type": "number",
+        "displayName": "Health Score"
+      },
+      "@detail": {
+        "type": "string",
+        "displayName": "Detail"
+      },
+      "@evntd": {
+        "type": "DateTime",
+        "title": "Timestamp"
+      },
+      "@trigr": {
+        "type": "string",
+        "displayName": "Trigger"
+      }
+    }
+  },
+  "projects": {
+    "5v8SA9vNtWTzuUvD": [
+      {
+        "id": "35337c34-8cf0-4735-9713-a7344b5189eb",
+        "parentId": null,
+        "content": "Gap Reports",
+        "fieldValues": {
+          "Name": "Gap Reports",
+          "Title": "Gap Reports"
+        }
+      },
+      {
+        "id": "604f41ff-cd71-40b1-996b-4a67e1497e91",
+        "parentId": null,
+        "content": "Q3 Financial Report - Missing MFMA S71 annexures",
+        "fieldValues": {
+          "Name": "Q3 Financial Report - Missing MFMA S71 annexures",
+          "Title": "Q3 Financial Report - Missing MFMA S71 annexures",
+          "@doc": "Q3 Financial Compliance Report",
+          "/attributes/@doc": "Q3 Financial Compliance Report",
+          "Document": "Q3 Financial Compliance Report",
+          "@sev": "crit",
+          "/attributes/@sev": "crit",
+          "Severity": "crit",
+          "@gap": "Section 5 lacks mandatory MFMA Section 71 monthly reporting schedules. Without these, the AG will issue a qualified opinion.",
+          "/attributes/@gap": "Section 5 lacks mandatory MFMA Section 71 monthly reporting schedules. Without these, the AG will issue a qualified opinion.",
+          "Gap Description": "Section 5 lacks mandatory MFMA Section 71 monthly reporting schedules. Without these, the AG will issue a qualified opinion.",
+          "@sectn": "Section 5: Supporting Schedules",
+          "/attributes/@sectn": "Section 5: Supporting Schedules",
+          "Section": "Section 5: Supporting Schedules",
+          "@type": "missing",
+          "/attributes/@type": "missing",
+          "Gap Type": "missing",
+          "@sugg": "Insert MFMA S71 schedules for July-September 2025 with comparative prior-year figures.",
+          "/attributes/@sugg": "Insert MFMA S71 schedules for July-September 2025 with comparative prior-year figures.",
+          "Suggested Fix": "Insert MFMA S71 schedules for July-September 2025 with comparative prior-year figures.",
+          "@status": "open",
+          "/attributes/@status": "open",
+          "Resolution": "open"
+        }
+      },
+      {
+        "id": "cb2c0ae7-eaf1-489e-9617-5ecea67c404c",
+        "parentId": null,
+        "content": "Leave Policy - Outdated BCEA reference",
+        "fieldValues": {
+          "Name": "Leave Policy - Outdated BCEA reference",
+          "Title": "Leave Policy - Outdated BCEA reference",
+          "@doc": "Employee Leave Policy v3",
+          "/attributes/@doc": "Employee Leave Policy v3",
+          "Document": "Employee Leave Policy v3",
+          "@sev": "high",
+          "/attributes/@sev": "high",
+          "Severity": "high",
+          "@gap": "Clause 8.3 cites 'Basic Conditions of Employment Act 1997' without referencing the 2025 amendment that changed leave accrual calculations.",
+          "/attributes/@gap": "Clause 8.3 cites 'Basic Conditions of Employment Act 1997' without referencing the 2025 amendment that changed leave accrual calculations.",
+          "Gap Description": "Clause 8.3 cites 'Basic Conditions of Employment Act 1997' without referencing the 2025 amendment that changed leave accrual calculations.",
+          "@sectn": "Clause 8.3",
+          "/attributes/@sectn": "Clause 8.3",
+          "Section": "Clause 8.3",
+          "@type": "outdate",
+          "/attributes/@type": "outdate",
+          "Gap Type": "outdate",
+          "@sugg": "Update citation to 'BCEA 75 of 1997 as amended by Act 12 of 2025'. Recalculate accrual examples per amended formula.",
+          "/attributes/@sugg": "Update citation to 'BCEA 75 of 1997 as amended by Act 12 of 2025'. Recalculate accrual examples per amended formula.",
+          "Suggested Fix": "Update citation to 'BCEA 75 of 1997 as amended by Act 12 of 2025'. Recalculate accrual examples per amended formula.",
+          "@status": "open",
+          "/attributes/@status": "open",
+          "Resolution": "open"
+        }
+      },
+      {
+        "id": "c4e1d2a7-3f41-4a89-815f-39823ea4f702",
+        "parentId": null,
+        "content": "Infrastructure RFP - Scope of Works is placeholder",
+        "fieldValues": {
+          "Name": "Infrastructure RFP - Scope of Works is placeholder",
+          "Title": "Infrastructure RFP - Scope of Works is placeholder",
+          "@doc": "Infrastructure Tender RFP 2026",
+          "/attributes/@doc": "Infrastructure Tender RFP 2026",
+          "Document": "Infrastructure Tender RFP 2026",
+          "@sev": "crit",
+          "/attributes/@sev": "crit",
+          "Severity": "crit",
+          "@gap": "Scope of Works section contains 'TBD' and placeholder text. Without measurable deliverables, the tender cannot be published.",
+          "/attributes/@gap": "Scope of Works section contains 'TBD' and placeholder text. Without measurable deliverables, the tender cannot be published.",
+          "Gap Description": "Scope of Works section contains 'TBD' and placeholder text. Without measurable deliverables, the tender cannot be published.",
+          "@sectn": "Scope of Works",
+          "/attributes/@sectn": "Scope of Works",
+          "Section": "Scope of Works",
+          "@type": "missing",
+          "/attributes/@type": "missing",
+          "Gap Type": "missing",
+          "@sugg": "Define at minimum: project location, technical specifications, quantities, timelines, and acceptance criteria.",
+          "/attributes/@sugg": "Define at minimum: project location, technical specifications, quantities, timelines, and acceptance criteria.",
+          "Suggested Fix": "Define at minimum: project location, technical specifications, quantities, timelines, and acceptance criteria.",
+          "@status": "open",
+          "/attributes/@status": "open",
+          "Resolution": "open"
+        }
+      }
+    ],
+    "768b18muzcAgSij3": [
+      {
+        "id": "cb23156d-e0c4-4e82-bc38-c7afd08967b6",
+        "parentId": null,
+        "content": "Expert Personas",
+        "fieldValues": {
+          "Name": "Expert Personas",
+          "Title": "Expert Personas"
+        }
+      },
+      {
+        "id": "32c38236-9d6c-498b-926c-460d363dcdd8",
+        "parentId": null,
+        "content": "Legal & Compliance Expert",
+        "fieldValues": {
+          "Name": "Legal & Compliance Expert",
+          "Title": "Legal & Compliance Expert",
+          "@domn": "legal",
+          "/attributes/@domn": "legal",
+          "Domain": "legal",
+          "@instx": "Review for regulatory compliance, statutory references, and legal enforceability. Flag outdated legislation and missing mandatory clauses.",
+          "/attributes/@instx": "Review for regulatory compliance, statutory references, and legal enforceability. Flag outdated legislation and missing mandatory clauses.",
+          "System Instructions": "Review for regulatory compliance, statutory references, and legal enforceability. Flag outdated legislation and missing mandatory clauses.",
+          "@tone": "Precise, authoritative",
+          "/attributes/@tone": "Precise, authoritative",
+          "Tone": "Precise, authoritative",
+          "@activ": "yes",
+          "/attributes/@activ": "yes",
+          "Active": "yes",
+          "@focus": "POPIA, BCEA, MFMA, PFMA, contract law",
+          "/attributes/@focus": "POPIA, BCEA, MFMA, PFMA, contract law",
+          "Focus Areas": "POPIA, BCEA, MFMA, PFMA, contract law"
+        }
+      },
+      {
+        "id": "a44d04d6-f4a8-49a2-90be-5f52eed8ec67",
+        "parentId": null,
+        "content": "Financial & Audit Expert",
+        "fieldValues": {
+          "Name": "Financial & Audit Expert",
+          "Title": "Financial & Audit Expert",
+          "@domn": "finance",
+          "/attributes/@domn": "finance",
+          "Domain": "finance",
+          "@instx": "Verify financial accuracy, audit readiness, and compliance with GRAP/IFRS. Check figures, reconciliations, and disclosure requirements.",
+          "/attributes/@instx": "Verify financial accuracy, audit readiness, and compliance with GRAP/IFRS. Check figures, reconciliations, and disclosure requirements.",
+          "System Instructions": "Verify financial accuracy, audit readiness, and compliance with GRAP/IFRS. Check figures, reconciliations, and disclosure requirements.",
+          "@tone": "Analytical, methodical",
+          "/attributes/@tone": "Analytical, methodical",
+          "Tone": "Analytical, methodical",
+          "@activ": "yes",
+          "/attributes/@activ": "yes",
+          "Active": "yes",
+          "@focus": "GRAP, IFRS, MFMA S71, audit preparedness",
+          "/attributes/@focus": "GRAP, IFRS, MFMA S71, audit preparedness",
+          "Focus Areas": "GRAP, IFRS, MFMA S71, audit preparedness"
+        }
+      },
+      {
+        "id": "08d5a2ed-f3c4-4111-99f9-4f25036b7d1a",
+        "parentId": null,
+        "content": "Policy & Governance Expert",
+        "fieldValues": {
+          "Name": "Policy & Governance Expert",
+          "Title": "Policy & Governance Expert",
+          "@domn": "hr",
+          "/attributes/@domn": "hr",
+          "Domain": "hr",
+          "@instx": "Assess policy coherence, alignment with national frameworks, and implementability. Check for internal contradictions and missing approval chains.",
+          "/attributes/@instx": "Assess policy coherence, alignment with national frameworks, and implementability. Check for internal contradictions and missing approval chains.",
+          "System Instructions": "Assess policy coherence, alignment with national frameworks, and implementability. Check for internal contradictions and missing approval chains.",
+          "@tone": "Structured, diplomatic",
+          "/attributes/@tone": "Structured, diplomatic",
+          "Tone": "Structured, diplomatic",
+          "@activ": "yes",
+          "/attributes/@activ": "yes",
+          "Active": "yes",
+          "@focus": "HR policy, governance frameworks, delegation of authority",
+          "/attributes/@focus": "HR policy, governance frameworks, delegation of authority",
+          "Focus Areas": "HR policy, governance frameworks, delegation of authority"
+        }
+      },
+      {
+        "id": "d7ce20c9-a968-46b6-bf01-d98b08f4cbcf",
+        "parentId": null,
+        "content": "Editorial & Style Expert",
+        "fieldValues": {
+          "Name": "Editorial & Style Expert",
+          "Title": "Editorial & Style Expert",
+          "@domn": "gen",
+          "/attributes/@domn": "gen",
+          "Domain": "gen",
+          "@instx": "Review for plain-language clarity, consistent terminology, and professional formatting. Flag jargon, passive voice overuse, and ambiguous phrasing.",
+          "/attributes/@instx": "Review for plain-language clarity, consistent terminology, and professional formatting. Flag jargon, passive voice overuse, and ambiguous phrasing.",
+          "System Instructions": "Review for plain-language clarity, consistent terminology, and professional formatting. Flag jargon, passive voice overuse, and ambiguous phrasing.",
+          "@tone": "Constructive, clear",
+          "/attributes/@tone": "Constructive, clear",
+          "Tone": "Constructive, clear",
+          "@activ": "yes",
+          "/attributes/@activ": "yes",
+          "Active": "yes",
+          "@focus": "Plain language, consistency, formatting standards",
+          "/attributes/@focus": "Plain language, consistency, formatting standards",
+          "Focus Areas": "Plain language, consistency, formatting standards"
+        }
+      }
+    ],
+    "fmH5r52F8bTY4Qob": [
+      {
+        "id": "0e49866d-80bc-4012-b84e-628005e872c0",
+        "parentId": null,
+        "content": "Liability Audit Log",
+        "fieldValues": {
+          "Name": "Liability Audit Log",
+          "Title": "Liability Audit Log"
+        }
+      },
+      {
+        "id": "1beddef8-91a6-4342-b1da-5f952682a47e",
+        "parentId": null,
+        "content": "ZAR Liability Audit —  employees",
+        "fieldValues": {
+          "Name": "ZAR Liability Audit —  employees",
+          "Title": "ZAR Liability Audit —  employees",
+          "@top6f": "",
+          "/attributes/@top6f": "",
+          "Top 5 Employees": "",
+          "@sum5r": "No figures were provided for total liability, employees audited, critical debt count, or top 5 employees. Without any data, no leave liability assessment or recommendation can be made. Please supply the required figures to enable a meaningful executive summary.",
+          "/attributes/@sum5r": "No figures were provided for total liability, employees audited, critical debt count, or top 5 employees. Without any data, no leave liability assessment or recommendation can be made. Please supply the required figures to enable a meaningful executive summary.",
+          "Summary": "No figures were provided for total liability, employees audited, critical debt count, or top 5 employees. Without any data, no leave liability assessment or recommendation can be made. Please supply the required figures to enable a meaningful executive summary."
+        }
+      }
+    ],
+    "gi8iF34PT37HNDTA": [
+      {
+        "id": "b334efe7-1a2e-4035-8319-ccbfe70d3890",
+        "parentId": null,
+        "content": "Dual-AI Assistant Interface — PRD",
+        "fieldValues": {
+          "Name": "Dual-AI Assistant Interface — PRD",
+          "Title": "Dual-AI Assistant Interface — PRD"
+        }
+      },
+      {
+        "id": "8251234d-917f-4e44-9de5-d380661dcc61",
+        "parentId": null,
+        "content": "Executive Summary",
+        "fieldValues": {
+          "Name": "Executive Summary",
+          "Title": "Executive Summary"
+        }
+      },
+      {
+        "id": "8251234d-917f-4e44-9de5-d380661dcc62",
+        "parentId": null,
+        "content": "Two complementary AI interfaces sharing one intelligence core: FAB Chat (lightweight floating button for onboarding and quick answers) and Side AI (full agentic sidebar co-pilot with task CRUD, SA regulatory knowledge, audit trails). Differentiated by depth, tool access, and response style — unified by shared context, seamless escalation handoffs, and a single knowledge backbone.",
+        "fieldValues": {
+          "Name": "Two complementary AI interfaces sharing one intelligence core: FAB Chat (lightweight floating button for onboarding and quick answers) and Side AI (full agentic sidebar co-pilot with task CRUD, SA regulatory knowledge, audit trails). Differentiated by depth, tool access, and response style — unified by shared context, seamless escalation handoffs, and a single knowledge backbone.",
+          "Title": "Two complementary AI interfaces sharing one intelligence core: FAB Chat (lightweight floating button for onboarding and quick answers) and Side AI (full agentic sidebar co-pilot with task CRUD, SA regulatory knowledge, audit trails). Differentiated by depth, tool access, and response style — unified by shared context, seamless escalation handoffs, and a single knowledge backbone."
+        }
+      },
+      {
+        "id": "8251234d-917f-4e44-9de5-d380661dcc63",
+        "parentId": null,
+        "content": "FAB Chat vs Side AI — Comparison Table",
+        "fieldValues": {
+          "Name": "FAB Chat vs Side AI — Comparison Table",
+          "Title": "FAB Chat vs Side AI — Comparison Table"
+        }
+      },
+      {
+        "id": "8251234d-917f-4e44-9de5-d380661dcc64",
+        "parentId": null,
+        "content": "KEY COMPARISON:",
+        "fieldValues": {
+          "Name": "KEY COMPARISON:",
+          "Title": "KEY COMPARISON:"
+        }
+      },
+      {
+        "id": "d1a2b3c4-0001-4e44-9de5-d380661dcc01",
+        "parentId": null,
+        "content": "DIMENSION: Purpose — FAB: Onboarding, quick answers, feature discovery, surface-level help. Side AI: Deep co-pilot, task management, regulatory research, complex workflows.",
+        "fieldValues": {
+          "Name": "DIMENSION: Purpose — FAB: Onboarding, quick answers, feature discovery, surface-level help. Side AI: Deep co-pilot, task management, regulatory research, complex workflows.",
+          "Title": "DIMENSION: Purpose — FAB: Onboarding, quick answers, feature discovery, surface-level help. Side AI: Deep co-pilot, task management, regulatory research, complex workflows."
+        }
+      },
+      {
+        "id": "d1a2b3c4-0002-4e44-9de5-d380661dcc02",
+        "parentId": null,
+        "content": "DIMENSION: Knowledge Depth — FAB: App features, basic FAQs, SA process summaries (< 200 words). Side AI: Full SA regulatory corpus, CIPC/Mining/SARS/POPIA docs, task history, per-user context.",
+        "fieldValues": {
+          "Name": "DIMENSION: Knowledge Depth — FAB: App features, basic FAQs, SA process summaries (< 200 words). Side AI: Full SA regulatory corpus, CIPC/Mining/SARS/POPIA docs, task history, per-user context.",
+          "Title": "DIMENSION: Knowledge Depth — FAB: App features, basic FAQs, SA process summaries (< 200 words). Side AI: Full SA regulatory corpus, CIPC/Mining/SARS/POPIA docs, task history, per-user context."
+        }
+      },
+      {
+        "id": "d1a2b3c4-0003-4e44-9de5-d380661dcc03",
+        "parentId": null,
+        "content": "DIMENSION: Tool Access — FAB: READ-only (view tasks, search docs, check statuses). Side AI: FULL CRUD (create/update/delete tasks, assign users, set priorities, notify, run audits).",
+        "fieldValues": {
+          "Name": "DIMENSION: Tool Access — FAB: READ-only (view tasks, search docs, check statuses). Side AI: FULL CRUD (create/update/delete tasks, assign users, set priorities, notify, run audits).",
+          "Title": "DIMENSION: Tool Access — FAB: READ-only (view tasks, search docs, check statuses). Side AI: FULL CRUD (create/update/delete tasks, assign users, set priorities, notify, run audits)."
+        }
+      },
+      {
+        "id": "d1a2b3c4-0004-4e44-9de5-d380661dcc04",
+        "parentId": null,
+        "content": "DIMENSION: Personality — FAB: Warm, concise, encouraging, 2-3 sentence max per reply, emoji-friendly. Side AI: Professional, thorough, citation-heavy, precise, audit-mindful.",
+        "fieldValues": {
+          "Name": "DIMENSION: Personality — FAB: Warm, concise, encouraging, 2-3 sentence max per reply, emoji-friendly. Side AI: Professional, thorough, citation-heavy, precise, audit-mindful.",
+          "Title": "DIMENSION: Personality — FAB: Warm, concise, encouraging, 2-3 sentence max per reply, emoji-friendly. Side AI: Professional, thorough, citation-heavy, precise, audit-mindful."
+        }
+      },
+      {
+        "id": "d1a2b3c4-0005-4e44-9de5-d380661dcc05",
+        "parentId": null,
+        "content": "DIMENSION: Context Persistence — FAB: Session-only, resets on close. Side AI: Multi-session, remembers project context, active tasks, user preferences.",
+        "fieldValues": {
+          "Name": "DIMENSION: Context Persistence — FAB: Session-only, resets on close. Side AI: Multi-session, remembers project context, active tasks, user preferences.",
+          "Title": "DIMENSION: Context Persistence — FAB: Session-only, resets on close. Side AI: Multi-session, remembers project context, active tasks, user preferences."
+        }
+      },
+      {
+        "id": "d1a2b3c4-0006-4e44-9de5-d380661dcc06",
+        "parentId": null,
+        "content": "DIMENSION: Escalation — FAB: DETECTS complexity/task intent, OFFERS handoff. Side AI: RECEIVES context, PICKS UP mid-stream, can DEFER simple questions back to FAB.",
+        "fieldValues": {
+          "Name": "DIMENSION: Escalation — FAB: DETECTS complexity/task intent, OFFERS handoff. Side AI: RECEIVES context, PICKS UP mid-stream, can DEFER simple questions back to FAB.",
+          "Title": "DIMENSION: Escalation — FAB: DETECTS complexity/task intent, OFFERS handoff. Side AI: RECEIVES context, PICKS UP mid-stream, can DEFER simple questions back to FAB."
+        }
+      },
+      {
+        "id": "d1a2b3c4-0007-4e44-9de5-d380661dcc07",
+        "parentId": null,
+        "content": "DIMENSION: Response Window — FAB: 400x560px floating panel. Side AI: 380-520px resizable sidebar, full viewport height, persists across page navigation.",
+        "fieldValues": {
+          "Name": "DIMENSION: Response Window — FAB: 400x560px floating panel. Side AI: 380-520px resizable sidebar, full viewport height, persists across page navigation.",
+          "Title": "DIMENSION: Response Window — FAB: 400x560px floating panel. Side AI: 380-520px resizable sidebar, full viewport height, persists across page navigation."
+        }
+      },
+      {
+        "id": "d1a2b3c4-0008-4e44-9de5-d380661dcc08",
+        "parentId": null,
+        "content": "DIMENSION: Mobile — FAB: Full-screen bottom sheet. Side AI: Full-screen slide-over with back navigation.",
+        "fieldValues": {
+          "Name": "DIMENSION: Mobile — FAB: Full-screen bottom sheet. Side AI: Full-screen slide-over with back navigation.",
+          "Title": "DIMENSION: Mobile — FAB: Full-screen bottom sheet. Side AI: Full-screen slide-over with back navigation."
+        }
+      }
+    ],
+    "KYSzCgTcurCdkYoE": [
+      {
+        "id": "09de0845-5ee0-45d8-b49c-d0de52f47495",
+        "parentId": null,
+        "content": "Knowledge Base",
+        "fieldValues": {
+          "Name": "Knowledge Base",
+          "Title": "Knowledge Base"
+        }
+      },
+      {
+        "id": "dea6921c-35b8-4e2a-acdd-ed536639b9f4",
+        "parentId": null,
+        "content": "Municipal finance reports must include MFMA S71 annexures or face AG qualification",
+        "fieldValues": {
+          "Name": "Municipal finance reports must include MFMA S71 annexures or face AG qualification",
+          "Title": "Municipal finance reports must include MFMA S71 annexures or face AG qualification",
+          "@domn": "Finance",
+          "/attributes/@domn": "Finance",
+          "Domain": "Finance",
+          "@patrn": "AG audit reports consistently flag missing MFMA S71 schedules as a material finding",
+          "/attributes/@patrn": "AG audit reports consistently flag missing MFMA S71 schedules as a material finding",
+          "Pattern / Lesson": "AG audit reports consistently flag missing MFMA S71 schedules as a material finding",
+          "@freq": "8",
+          "/attributes/@freq": "8",
+          "Frequency": "8",
+          "@status": "active",
+          "/attributes/@status": "active",
+          "Status": "active",
+          "@srcDoc": "Q3 Financial Compliance Report",
+          "/attributes/@srcDoc": "Q3 Financial Compliance Report",
+          "Source Document": "Q3 Financial Compliance Report"
+        }
+      },
+      {
+        "id": "401532d2-f4f4-4c34-99c8-333edb7e3ab1",
+        "parentId": null,
+        "content": "Leave policies referencing BCEA must cite amendment year or risk being void",
+        "fieldValues": {
+          "Name": "Leave policies referencing BCEA must cite amendment year or risk being void",
+          "Title": "Leave policies referencing BCEA must cite amendment year or risk being void",
+          "@domn": "HR",
+          "/attributes/@domn": "HR",
+          "Domain": "HR",
+          "@patrn": "Three policies flagged in 2025 for citing 'BCEA 1997' without noting subsequent amendments",
+          "/attributes/@patrn": "Three policies flagged in 2025 for citing 'BCEA 1997' without noting subsequent amendments",
+          "Pattern / Lesson": "Three policies flagged in 2025 for citing 'BCEA 1997' without noting subsequent amendments",
+          "@freq": "3",
+          "/attributes/@freq": "3",
+          "Frequency": "3",
+          "@status": "active",
+          "/attributes/@status": "active",
+          "Status": "active",
+          "@srcDoc": "Employee Leave Policy v3",
+          "/attributes/@srcDoc": "Employee Leave Policy v3",
+          "Source Document": "Employee Leave Policy v3"
+        }
+      },
+      {
+        "id": "ce57808b-d1c5-4416-8d40-c4814cff6799",
+        "parentId": null,
+        "content": "RFP scope sections need measurable deliverables or procurement challenges the award",
+        "fieldValues": {
+          "Name": "RFP scope sections need measurable deliverables or procurement challenges the award",
+          "Title": "RFP scope sections need measurable deliverables or procurement challenges the award",
+          "@domn": "Operations",
+          "/attributes/@domn": "Operations",
+          "Domain": "Operations",
+          "@patrn": "Vague scope of works led to 2 successful bid challenges in 2024-2025",
+          "/attributes/@patrn": "Vague scope of works led to 2 successful bid challenges in 2024-2025",
+          "Pattern / Lesson": "Vague scope of works led to 2 successful bid challenges in 2024-2025",
+          "@freq": "2",
+          "/attributes/@freq": "2",
+          "Frequency": "2",
+          "@status": "active",
+          "/attributes/@status": "active",
+          "Status": "active",
+          "@srcDoc": "Infrastructure Tender RFP 2026",
+          "/attributes/@srcDoc": "Infrastructure Tender RFP 2026",
+          "Source Document": "Infrastructure Tender RFP 2026"
+        }
+      }
+    ],
+    "oQdvzJ6cBkCPCasG": [
+      {
+        "id": "de6fc8dc-a370-4944-b648-ebc85ff887e9",
+        "parentId": null,
+        "content": "SA Leave Law & CSV Filing Knowledge Base",
+        "fieldValues": {
+          "Name": "SA Leave Law & CSV Filing Knowledge Base",
+          "Title": "SA Leave Law & CSV Filing Knowledge Base"
+        }
+      },
+      {
+        "id": "9cb22276-d28b-4589-8912-a42f695c44b5",
+        "parentId": null,
+        "content": "BCEA Annual Leave Basics",
+        "fieldValues": {
+          "Name": "BCEA Annual Leave Basics",
+          "Title": "BCEA Annual Leave Basics"
+        }
+      },
+      {
+        "id": "992f4820-ca7f-445f-a81d-b6eb0eff45f7",
+        "parentId": null,
+        "content": "Under the Basic Conditions of Employment Act (BCEA), employees earn a minimum of 21 consecutive days (15 working days) of annual leave per completed 12-month leave cycle, or 1 day for every 17 days worked.",
+        "fieldValues": {
+          "Name": "Under the Basic Conditions of Employment Act (BCEA), employees earn a minimum of 21 consecutive days (15 working days) of annual leave per completed 12-month leave cycle, or 1 day for every 17 days worked.",
+          "Title": "Under the Basic Conditions of Employment Act (BCEA), employees earn a minimum of 21 consecutive days (15 working days) of annual leave per completed 12-month leave cycle, or 1 day for every 17 days worked."
+        }
+      },
+      {
+        "id": "ecdc8d0d-6acc-44b2-aab0-1ff575ac9a26",
+        "parentId": null,
+        "content": "Leave must be granted within 6 months after the end of the leave cycle in which it accrued. An employer may not pay an employee instead of granting leave, except on termination.",
+        "fieldValues": {
+          "Name": "Leave must be granted within 6 months after the end of the leave cycle in which it accrued. An employer may not pay an employee instead of granting leave, except on termination.",
+          "Title": "Leave must be granted within 6 months after the end of the leave cycle in which it accrued. An employer may not pay an employee instead of granting leave, except on termination."
+        }
+      },
+      {
+        "id": "b9533cf9-9ce7-4a55-a6fb-595818e60dcf",
+        "parentId": null,
+        "content": "Leave accrues progressively during the cycle and does not need to be granted less than 4 consecutive weeks at a time unless the employee agrees otherwise.",
+        "fieldValues": {
+          "Name": "Leave accrues progressively during the cycle and does not need to be granted less than 4 consecutive weeks at a time unless the employee agrees otherwise.",
+          "Title": "Leave accrues progressively during the cycle and does not need to be granted less than 4 consecutive weeks at a time unless the employee agrees otherwise."
+        }
+      },
+      {
+        "id": "662ae89e-4d7c-4d98-abd1-63b787977d9f",
+        "parentId": null,
+        "content": "Sick Leave & Other Statutory Leave",
+        "fieldValues": {
+          "Name": "Sick Leave & Other Statutory Leave",
+          "Title": "Sick Leave & Other Statutory Leave"
+        }
+      },
+      {
+        "id": "082ed975-0779-4b62-b311-869408d4c9e6",
+        "parentId": null,
+        "content": "Sick leave cycle is 36 months. Within that cycle, an employee is entitled to paid sick leave equal to the number of days they would normally work in 6 weeks.",
+        "fieldValues": {
+          "Name": "Sick leave cycle is 36 months. Within that cycle, an employee is entitled to paid sick leave equal to the number of days they would normally work in 6 weeks.",
+          "Title": "Sick leave cycle is 36 months. Within that cycle, an employee is entitled to paid sick leave equal to the number of days they would normally work in 6 weeks."
+        }
+      },
+      {
+        "id": "01987136-2cc4-48a3-a375-7bddbe0e70d8",
+        "parentId": null,
+        "content": "Family responsibility leave: 3 days paid per annual cycle for employees who have worked longer than 4 months, for birth, illness of a child, or death of close family.",
+        "fieldValues": {
+          "Name": "Family responsibility leave: 3 days paid per annual cycle for employees who have worked longer than 4 months, for birth, illness of a child, or death of close family.",
+          "Title": "Family responsibility leave: 3 days paid per annual cycle for employees who have worked longer than 4 months, for birth, illness of a child, or death of close family."
+        }
+      },
+      {
+        "id": "d0cf2658-79c5-459c-a56f-87351661b71d",
+        "parentId": null,
+        "content": "Maternity leave is 4 consecutive months unpaid by the employer (UIF may cover a portion); parental leave for other parents is 10 consecutive days.",
+        "fieldValues": {
+          "Name": "Maternity leave is 4 consecutive months unpaid by the employer (UIF may cover a portion); parental leave for other parents is 10 consecutive days.",
+          "Title": "Maternity leave is 4 consecutive months unpaid by the employer (UIF may cover a portion); parental leave for other parents is 10 consecutive days."
+        }
+      },
+      {
+        "id": "fb49c929-6d07-43d3-831d-2d22cd3de842",
+        "parentId": null,
+        "content": "Leave Payout & Termination Rules",
+        "fieldValues": {
+          "Name": "Leave Payout & Termination Rules",
+          "Title": "Leave Payout & Termination Rules"
+        }
+      },
+      {
+        "id": "6b979de0-469a-4c53-9edf-97cbf217c202",
+        "parentId": null,
+        "content": "On termination of employment, an employer must pay out accrued but untaken annual leave in full, calculated at the employee's normal daily rate.",
+        "fieldValues": {
+          "Name": "On termination of employment, an employer must pay out accrued but untaken annual leave in full, calculated at the employee's normal daily rate.",
+          "Title": "On termination of employment, an employer must pay out accrued but untaken annual leave in full, calculated at the employee's normal daily rate."
+        }
+      },
+      {
+        "id": "24fe4970-23fe-4fb9-a8d4-bec39ef7bd49",
+        "parentId": null,
+        "content": "Forfeiture: leave lawfully forfeited (e.g. not taken within the 6-month grace window, per employer policy) reduces the Provisioning Liability but must be documented — this is what the 'Less Forf / Payouts' column captures in the ledger.",
+        "fieldValues": {
+          "Name": "Forfeiture: leave lawfully forfeited (e.g. not taken within the 6-month grace window, per employer policy) reduces the Provisioning Liability but must be documented — this is what the 'Less Forf / Payouts' column captures in the ledger.",
+          "Title": "Forfeiture: leave lawfully forfeited (e.g. not taken within the 6-month grace window, per employer policy) reduces the Provisioning Liability but must be documented — this is what the 'Less Forf / Payouts' column captures in the ledger."
+        }
+      },
+      {
+        "id": "79ac27cc-0555-4176-8bbb-fc586876e5c0",
+        "parentId": null,
+        "content": "Municipal leave liability provisioning: municipalities must carry accrued leave pay as a balance-sheet liability (GRAP 103 / IAS 19 equivalent) — this is why unchecked leave balances above R50,000 are flagged Critical Debt in this system.",
+        "fieldValues": {
+          "Name": "Municipal leave liability provisioning: municipalities must carry accrued leave pay as a balance-sheet liability (GRAP 103 / IAS 19 equivalent) — this is why unchecked leave balances above R50,000 are flagged Critical Debt in this system.",
+          "Title": "Municipal leave liability provisioning: municipalities must carry accrued leave pay as a balance-sheet liability (GRAP 103 / IAS 19 equivalent) — this is why unchecked leave balances above R50,000 are flagged Critical Debt in this system."
+        }
+      },
+      {
+        "id": "b984c47d-ec44-4c10-9bb8-7f67822e5e26",
+        "parentId": null,
+        "content": "Record-Keeping & Filing Requirements",
+        "fieldValues": {
+          "Name": "Record-Keeping & Filing Requirements",
+          "Title": "Record-Keeping & Filing Requirements"
+        }
+      },
+      {
+        "id": "bebf8d74-d20e-4d20-9462-0f9c903f6365",
+        "parentId": null,
+        "content": "The BCEA requires employers to keep a record of each employee's leave taken and leave pay for at least 3 years.",
+        "fieldValues": {
+          "Name": "The BCEA requires employers to keep a record of each employee's leave taken and leave pay for at least 3 years.",
+          "Title": "The BCEA requires employers to keep a record of each employee's leave taken and leave pay for at least 3 years."
+        }
+      },
+      {
+        "id": "d0cc120c-9787-4ccc-b033-a91c8e073eb3",
+        "parentId": null,
+        "content": "Municipal HR units typically file leave records per financial year (1 July - 30 June) to align with MFMA reporting cycles, and reconcile the leave liability register quarterly for audit purposes.",
+        "fieldValues": {
+          "Name": "Municipal HR units typically file leave records per financial year (1 July - 30 June) to align with MFMA reporting cycles, and reconcile the leave liability register quarterly for audit purposes.",
+          "Title": "Municipal HR units typically file leave records per financial year (1 July - 30 June) to align with MFMA reporting cycles, and reconcile the leave liability register quarterly for audit purposes."
+        }
+      },
+      {
+        "id": "8a603f53-999b-4036-864a-e4a6edc1a62b",
+        "parentId": null,
+        "content": "Each employee's Employee ID should map to the municipality's persal / payroll number for cross-referencing during an Auditor-General (AGSA) audit.",
+        "fieldValues": {
+          "Name": "Each employee's Employee ID should map to the municipality's persal / payroll number for cross-referencing during an Auditor-General (AGSA) audit.",
+          "Title": "Each employee's Employee ID should map to the municipality's persal / payroll number for cross-referencing during an Auditor-General (AGSA) audit."
+        }
+      },
+      {
+        "id": "cf792240-98eb-4b7a-a59a-888be85ebde6",
+        "parentId": null,
+        "content": "How to Prepare a CSV Import for This App",
+        "fieldValues": {
+          "Name": "How to Prepare a CSV Import for This App",
+          "Title": "How to Prepare a CSV Import for This App"
+        }
+      },
+      {
+        "id": "f47f2132-c42f-4d9c-be44-6c2fccf9e9b0",
+        "parentId": null,
+        "content": "Required columns, in order: Employee ID, Employee Name, Cost Centre / Division, Daily Rate ZAR, Opening Bal, Accrual Rate, Less Taken, Less Forf / Payouts.",
+        "fieldValues": {
+          "Name": "Required columns, in order: Employee ID, Employee Name, Cost Centre / Division, Daily Rate ZAR, Opening Bal, Accrual Rate, Less Taken, Less Forf / Payouts.",
+          "Title": "Required columns, in order: Employee ID, Employee Name, Cost Centre / Division, Daily Rate ZAR, Opening Bal, Accrual Rate, Less Taken, Less Forf / Payouts."
+        }
+      },
+      {
+        "id": "5fdb5e73-cedb-444c-833d-924d75a43950",
+        "parentId": null,
+        "content": "Cost Centre / Division must match one of the seven municipal divisions exactly: Office of the Municipal Manager, Corporate Services, Budget & Treasury, Community Services, Technical Services, Infrastructure Planning & Development, Local Economic Development & Tourism.",
+        "fieldValues": {
+          "Name": "Cost Centre / Division must match one of the seven municipal divisions exactly: Office of the Municipal Manager, Corporate Services, Budget & Treasury, Community Services, Technical Services, Infrastructure Planning & Development, Local Economic Development & Tourism.",
+          "Title": "Cost Centre / Division must match one of the seven municipal divisions exactly: Office of the Municipal Manager, Corporate Services, Budget & Treasury, Community Services, Technical Services, Infrastructure Planning & Development, Local Economic Development & Tourism."
+        }
+      },
+      {
+        "id": "7342ef45-046f-445b-8f32-fbdc57460301",
+        "parentId": null,
+        "content": "Daily Rate ZAR, Opening Bal, Accrual Rate, Less Taken, and Less Forf / Payouts must all be plain numbers with no currency symbols, commas, or spaces (e.g. 850.50, not R850.50 or 850,50).",
+        "fieldValues": {
+          "Name": "Daily Rate ZAR, Opening Bal, Accrual Rate, Less Taken, and Less Forf / Payouts must all be plain numbers with no currency symbols, commas, or spaces (e.g. 850.50, not R850.50 or 850,50).",
+          "Title": "Daily Rate ZAR, Opening Bal, Accrual Rate, Less Taken, and Less Forf / Payouts must all be plain numbers with no currency symbols, commas, or spaces (e.g. 850.50, not R850.50 or 850,50)."
+        }
+      },
+      {
+        "id": "701f86a9-ead7-438d-a261-a5cb1b6343ca",
+        "parentId": null,
+        "content": "Provisioning Liability ZAR is calculated automatically by the app as: (Opening Bal + Accrual Rate - Less Taken - Less Forf / Payouts) x Daily Rate ZAR. Do not include a liability column in the CSV.",
+        "fieldValues": {
+          "Name": "Provisioning Liability ZAR is calculated automatically by the app as: (Opening Bal + Accrual Rate - Less Taken - Less Forf / Payouts) x Daily Rate ZAR. Do not include a liability column in the CSV.",
+          "Title": "Provisioning Liability ZAR is calculated automatically by the app as: (Opening Bal + Accrual Rate - Less Taken - Less Forf / Payouts) x Daily Rate ZAR. Do not include a liability column in the CSV."
+        }
+      },
+      {
+        "id": "d5d18418-c86e-45b2-8ba8-9f7e293b7599",
+        "parentId": null,
+        "content": "Save the file as UTF-8 CSV with a header row exactly matching the required column names, and use the Import CSV button in the app to upload it.",
+        "fieldValues": {
+          "Name": "Save the file as UTF-8 CSV with a header row exactly matching the required column names, and use the Import CSV button in the app to upload it.",
+          "Title": "Save the file as UTF-8 CSV with a header row exactly matching the required column names, and use the Import CSV button in the app to upload it."
+        }
+      },
+      {
+        "id": "4f4d90e4-22ca-4407-806a-c8b3c02b34ea",
+        "parentId": null,
+        "content": "Common Import Errors & Fixes",
+        "fieldValues": {
+          "Name": "Common Import Errors & Fixes",
+          "Title": "Common Import Errors & Fixes"
+        }
+      },
+      {
+        "id": "5b0edb95-c765-40d5-86ed-18bccedc214f",
+        "parentId": null,
+        "content": "Row fails with a division error: the Cost Centre / Division text does not exactly match one of the seven approved division names — check spelling, capitalization, and remove any extra spaces.",
+        "fieldValues": {
+          "Name": "Row fails with a division error: the Cost Centre / Division text does not exactly match one of the seven approved division names — check spelling, capitalization, and remove any extra spaces.",
+          "Title": "Row fails with a division error: the Cost Centre / Division text does not exactly match one of the seven approved division names — check spelling, capitalization, and remove any extra spaces."
+        }
+      },
+      {
+        "id": "37fa2c52-bd2d-45c8-98b3-eee5c16c27d5",
+        "parentId": null,
+        "content": "Row fails on a numeric column: a currency symbol, comma, or blank value was left in a numeric field. Clean the value to a plain number, or use 0 if genuinely zero.",
+        "fieldValues": {
+          "Name": "Row fails on a numeric column: a currency symbol, comma, or blank value was left in a numeric field. Clean the value to a plain number, or use 0 if genuinely zero.",
+          "Title": "Row fails on a numeric column: a currency symbol, comma, or blank value was left in a numeric field. Clean the value to a plain number, or use 0 if genuinely zero."
+        }
+      },
+      {
+        "id": "f8b628f8-bf35-4fb4-b63b-1001c514d548",
+        "parentId": null,
+        "content": "Duplicate Employee ID: each row must have a unique Employee ID / persal number — merge or remove duplicate rows before importing.",
+        "fieldValues": {
+          "Name": "Duplicate Employee ID: each row must have a unique Employee ID / persal number — merge or remove duplicate rows before importing.",
+          "Title": "Duplicate Employee ID: each row must have a unique Employee ID / persal number — merge or remove duplicate rows before importing."
+        }
+      },
+      {
+        "id": "abe5de35-3d28-4755-ae2e-d8254c87d2e7",
+        "parentId": null,
+        "content": "Some rows import but others fail: this is normal — the import runs row-by-row, so successful rows are kept and only the failing rows need to be fixed and re-imported.",
+        "fieldValues": {
+          "Name": "Some rows import but others fail: this is normal — the import runs row-by-row, so successful rows are kept and only the failing rows need to be fixed and re-imported.",
+          "Title": "Some rows import but others fail: this is normal — the import runs row-by-row, so successful rows are kept and only the failing rows need to be fixed and re-imported."
+        }
+      },
+      {
+        "id": "76ff0e71-c6d8-412f-8232-1b2b2dcbed34",
+        "parentId": null,
+        "content": "Import appears to do nothing when clicked twice quickly: the app deliberately blocks a second import while one is already running to prevent duplicate rows — wait for the first import to finish, then retry if needed.",
+        "fieldValues": {
+          "Name": "Import appears to do nothing when clicked twice quickly: the app deliberately blocks a second import while one is already running to prevent duplicate rows — wait for the first import to finish, then retry if needed.",
+          "Title": "Import appears to do nothing when clicked twice quickly: the app deliberately blocks a second import while one is already running to prevent duplicate rows — wait for the first import to finish, then retry if needed."
+        }
+      }
+    ],
+    "qQEiUbSedm69y2S8": [
+      {
+        "id": "f998e8a5-d142-4cac-afee-e896ba03d995",
+        "parentId": null,
+        "content": "Employee Leave Ledger",
+        "fieldValues": {
+          "Name": "Employee Leave Ledger",
+          "Title": "Employee Leave Ledger"
+        }
+      }
+    ],
+    "QWkTPc73ww2C8JDp": [
+      {
+        "id": "d1a1a1a1-1a1a-1a1a-1a1a-1a1a1a1a1a01",
+        "parentId": null,
+        "content": "Documents",
+        "fieldValues": {
+          "Name": "Documents",
+          "Title": "Documents"
+        }
+      },
+      {
+        "id": "d1b1b1b1-1b1b-1b1b-1b1b-1b1b1b1b1b01",
+        "parentId": null,
+        "content": "Q3 Financial Compliance Report",
+        "fieldValues": {
+          "Name": "Q3 Financial Compliance Report",
+          "Title": "Q3 Financial Compliance Report",
+          "@st4us": "draft",
+          "/attributes/@st4us": "draft",
+          "Status": "draft",
+          "@domn1": "finance",
+          "/attributes/@domn1": "finance",
+          "Domain": "finance",
+          "@compl": "65",
+          "/attributes/@compl": "65",
+          "Completeness Score": "65",
+          "@owner": "Thabo Molefe",
+          "/attributes/@owner": "Thabo Molefe",
+          "Owner": "Thabo Molefe",
+          "@versn": "1.2",
+          "/attributes/@versn": "1.2",
+          "Version": "1.2",
+          "@docty": "report",
+          "/attributes/@docty": "report",
+          "Document Type": "report",
+          "@prio9": "high",
+          "/attributes/@prio9": "high",
+          "Priority": "high"
+        }
+      },
+      {
+        "id": "d1c1c1c1-1c1c-1c1c-1c1c-1c1c1c1c1c01",
+        "parentId": null,
+        "content": "Section 2: Revenue Recognition needs updated figures from Treasury",
+        "fieldValues": {
+          "Name": "Section 2: Revenue Recognition needs updated figures from Treasury",
+          "Title": "Section 2: Revenue Recognition needs updated figures from Treasury"
+        }
+      },
+      {
+        "id": "d1c2c2c2-2c2c-2c2c-2c2c-2c2c2c2c2c02",
+        "parentId": null,
+        "content": "Section 5: Missing annexure tables for audit trail",
+        "fieldValues": {
+          "Name": "Section 5: Missing annexure tables for audit trail",
+          "Title": "Section 5: Missing annexure tables for audit trail"
+        }
+      },
+      {
+        "id": "d1b2b2b2-2b2b-2b2b-2b2b-2b2b2b2b2b02",
+        "parentId": null,
+        "content": "Employee Leave Policy v3",
+        "fieldValues": {
+          "Name": "Employee Leave Policy v3",
+          "Title": "Employee Leave Policy v3",
+          "@st4us": "review",
+          "/attributes/@st4us": "review",
+          "Status": "review",
+          "@domn1": "hr",
+          "/attributes/@domn1": "hr",
+          "Domain": "hr",
+          "@compl": "82",
+          "/attributes/@compl": "82",
+          "Completeness Score": "82",
+          "@owner": "Nomsa Dlamini",
+          "/attributes/@owner": "Nomsa Dlamini",
+          "Owner": "Nomsa Dlamini",
+          "@versn": "3.0",
+          "/attributes/@versn": "3.0",
+          "Version": "3.0",
+          "@docty": "policy",
+          "/attributes/@docty": "policy",
+          "Document Type": "policy",
+          "@prio9": "high",
+          "/attributes/@prio9": "high",
+          "Priority": "high"
+        }
+      },
+      {
+        "id": "d1c3c3c3-3c3c-3c3c-3c3c-3c3c3c3c3c03",
+        "parentId": null,
+        "content": "Clause 8.3: Leave accrual formula references outdated BCEA amendment",
+        "fieldValues": {
+          "Name": "Clause 8.3: Leave accrual formula references outdated BCEA amendment",
+          "Title": "Clause 8.3: Leave accrual formula references outdated BCEA amendment"
+        }
+      },
+      {
+        "id": "d1b3b3b3-3b3b-3b3b-3b3b-3b3b3b3b3b03",
+        "parentId": null,
+        "content": "Infrastructure Tender RFP 2026",
+        "fieldValues": {
+          "Name": "Infrastructure Tender RFP 2026",
+          "Title": "Infrastructure Tender RFP 2026",
+          "@st4us": "draft",
+          "/attributes/@st4us": "draft",
+          "Status": "draft",
+          "@domn1": "ops",
+          "/attributes/@domn1": "ops",
+          "Domain": "ops",
+          "@compl": "40",
+          "/attributes/@compl": "40",
+          "Completeness Score": "40",
+          "@owner": "Sipho Nkosi",
+          "/attributes/@owner": "Sipho Nkosi",
+          "Owner": "Sipho Nkosi",
+          "@versn": "0.5",
+          "/attributes/@versn": "0.5",
+          "Version": "0.5",
+          "@docty": "proposal",
+          "/attributes/@docty": "proposal",
+          "Document Type": "proposal",
+          "@prio9": "crit",
+          "/attributes/@prio9": "crit",
+          "Priority": "crit"
+        }
+      },
+      {
+        "id": "d1c4c4c4-4c4c-4c4c-4c4c-4c4c4c4c4c04",
+        "parentId": null,
+        "content": "Scope of Works section is still placeholder text",
+        "fieldValues": {
+          "Name": "Scope of Works section is still placeholder text",
+          "Title": "Scope of Works section is still placeholder text"
+        }
+      },
+      {
+        "id": "d1c5c5c5-5c5c-5c5c-5c5c-5c5c5c5c5c05",
+        "parentId": null,
+        "content": "B-BBEE compliance certification not attached",
+        "fieldValues": {
+          "Name": "B-BBEE compliance certification not attached",
+          "Title": "B-BBEE compliance certification not attached"
+        }
+      },
+      {
+        "id": "d1b4b4b4-4b4b-4b4b-4b4b-4b4b4b4b4b04",
+        "parentId": null,
+        "content": "Data Privacy & POPIA Compliance Framework",
+        "fieldValues": {
+          "Name": "Data Privacy & POPIA Compliance Framework",
+          "Title": "Data Privacy & POPIA Compliance Framework",
+          "@st4us": "reviewed",
+          "/attributes/@st4us": "reviewed",
+          "Status": "reviewed",
+          "@domn1": "legal",
+          "/attributes/@domn1": "legal",
+          "Domain": "legal",
+          "@compl": "95",
+          "/attributes/@compl": "95",
+          "Completeness Score": "95",
+          "@owner": "Lindiwe Khumalo",
+          "/attributes/@owner": "Lindiwe Khumalo",
+          "Owner": "Lindiwe Khumalo",
+          "@versn": "2.1",
+          "/attributes/@versn": "2.1",
+          "Version": "2.1",
+          "@docty": "policy",
+          "/attributes/@docty": "policy",
+          "Document Type": "policy",
+          "@prio9": "med",
+          "/attributes/@prio9": "med",
+          "Priority": "med"
+        }
+      }
+    ],
+    "UAxXZgMSMecaF12o": [
+      {
+        "id": "e1a1a1a1-1a1a-1a1a-1a1a-1a1a1a1a1a01",
+        "parentId": null,
+        "content": "Evidence & Linked Records",
+        "fieldValues": {
+          "Name": "Evidence & Linked Records",
+          "Title": "Evidence & Linked Records"
+        }
+      },
+      {
+        "id": "e1b1b1b1-1b1b-1b1b-1b1b-1b1b1b1b1b01",
+        "parentId": null,
+        "content": "MFMA Section 71 - Monthly reporting requirements",
+        "fieldValues": {
+          "Name": "MFMA Section 71 - Monthly reporting requirements",
+          "Title": "MFMA Section 71 - Monthly reporting requirements",
+          "@evtyp": "reg",
+          "/attributes/@evtyp": "reg",
+          "Evidence Type": "reg",
+          "@src": "MFMA Act 56 of 2003",
+          "/attributes/@src": "MFMA Act 56 of 2003",
+          "Source": "MFMA Act 56 of 2003",
+          "@linkd": "Q3 Financial Compliance Report",
+          "/attributes/@linkd": "Q3 Financial Compliance Report",
+          "Linked Document": "Q3 Financial Compliance Report",
+          "@confd": "hi",
+          "/attributes/@confd": "hi",
+          "Confidence": "hi"
+        }
+      },
+      {
+        "id": "e1b2b2b2-2b2b-2b2b-2b2b-2b2b2b2b2b02",
+        "parentId": null,
+        "content": "BCEA Amendment Act 2025 - Leave provisions",
+        "fieldValues": {
+          "Name": "BCEA Amendment Act 2025 - Leave provisions",
+          "Title": "BCEA Amendment Act 2025 - Leave provisions",
+          "@evtyp": "reg",
+          "/attributes/@evtyp": "reg",
+          "Evidence Type": "reg",
+          "@src": "BCEA No 75 of 1997 as amended",
+          "/attributes/@src": "BCEA No 75 of 1997 as amended",
+          "Source": "BCEA No 75 of 1997 as amended",
+          "@linkd": "Employee Leave Policy v3",
+          "/attributes/@linkd": "Employee Leave Policy v3",
+          "Linked Document": "Employee Leave Policy v3",
+          "@confd": "hi",
+          "/attributes/@confd": "hi",
+          "Confidence": "hi"
+        }
+      },
+      {
+        "id": "e1b3b3b3-3b3b-3b3b-3b3b-3b3b3b3b3b03",
+        "parentId": null,
+        "content": "Treasury circular 2025-Q2 on municipal procurement thresholds",
+        "fieldValues": {
+          "Name": "Treasury circular 2025-Q2 on municipal procurement thresholds",
+          "Title": "Treasury circular 2025-Q2 on municipal procurement thresholds",
+          "@evtyp": "ref",
+          "/attributes/@evtyp": "ref",
+          "Evidence Type": "ref",
+          "@src": "National Treasury Circular 2025/04",
+          "/attributes/@src": "National Treasury Circular 2025/04",
+          "Source": "National Treasury Circular 2025/04",
+          "@linkd": "Infrastructure Tender RFP 2026",
+          "/attributes/@linkd": "Infrastructure Tender RFP 2026",
+          "Linked Document": "Infrastructure Tender RFP 2026",
+          "@confd": "med",
+          "/attributes/@confd": "med",
+          "Confidence": "med"
+        }
+      },
+      {
+        "id": "e1b4b4b4-4b4b-4b4b-4b4b-4b4b4b4b4b04",
+        "parentId": null,
+        "content": "POPIA Section 19 - Security measures on integrity",
+        "fieldValues": {
+          "Name": "POPIA Section 19 - Security measures on integrity",
+          "Title": "POPIA Section 19 - Security measures on integrity",
+          "@evtyp": "reg",
+          "/attributes/@evtyp": "reg",
+          "Evidence Type": "reg",
+          "@src": "POPIA Act 4 of 2013",
+          "/attributes/@src": "POPIA Act 4 of 2013",
+          "Source": "POPIA Act 4 of 2013",
+          "@linkd": "Data Privacy & POPIA Compliance Framework",
+          "/attributes/@linkd": "Data Privacy & POPIA Compliance Framework",
+          "Linked Document": "Data Privacy & POPIA Compliance Framework",
+          "@confd": "hi",
+          "/attributes/@confd": "hi",
+          "Confidence": "hi"
+        }
+      }
+    ],
+    "wtQagNdP1BqiyUXL": [
+      {
+        "id": "a8d1c80e-4613-4720-b507-f9b314435164",
+        "parentId": null,
+        "content": "Document Health Logs",
+        "fieldValues": {
+          "Name": "Document Health Logs",
+          "Title": "Document Health Logs"
+        }
+      },
+      {
+        "id": "f3501002-794b-4465-830d-ce6d4fec0ea2",
+        "parentId": null,
+        "content": "Q3 Financial Compliance Report - Score dropped to 65%",
+        "fieldValues": {
+          "Name": "Q3 Financial Compliance Report - Score dropped to 65%",
+          "Title": "Q3 Financial Compliance Report - Score dropped to 65%",
+          "@docId": "Q3 Financial Compliance Report",
+          "/attributes/@docId": "Q3 Financial Compliance Report",
+          "Document": "Q3 Financial Compliance Report",
+          "@evnt": "score",
+          "/attributes/@evnt": "score",
+          "Event": "score",
+          "@score": "65",
+          "/attributes/@score": "65",
+          "Health Score": "65",
+          "@detail": "Missing annexure tables in Section 5. Completeness dropped from 78% to 65%.",
+          "/attributes/@detail": "Missing annexure tables in Section 5. Completeness dropped from 78% to 65%.",
+          "Detail": "Missing annexure tables in Section 5. Completeness dropped from 78% to 65%.",
+          "@trigr": "Gap Analysis",
+          "/attributes/@trigr": "Gap Analysis",
+          "Trigger": "Gap Analysis"
+        }
+      },
+      {
+        "id": "e9116fd1-e26d-4fb6-ab84-a5af71e362ee",
+        "parentId": null,
+        "content": "Employee Leave Policy v3 - Flag: outdated BCEA reference",
+        "fieldValues": {
+          "Name": "Employee Leave Policy v3 - Flag: outdated BCEA reference",
+          "Title": "Employee Leave Policy v3 - Flag: outdated BCEA reference",
+          "@docId": "Employee Leave Policy v3",
+          "/attributes/@docId": "Employee Leave Policy v3",
+          "Document": "Employee Leave Policy v3",
+          "@evnt": "flag",
+          "/attributes/@evnt": "flag",
+          "Event": "flag",
+          "@score": "82",
+          "/attributes/@score": "82",
+          "Health Score": "82",
+          "@detail": "Clause 8.3 references BCEA 1997 without noting 2025 amendment. Legal compliance risk.",
+          "/attributes/@detail": "Clause 8.3 references BCEA 1997 without noting 2025 amendment. Legal compliance risk.",
+          "Detail": "Clause 8.3 references BCEA 1997 without noting 2025 amendment. Legal compliance risk.",
+          "@trigr": "Expert Review",
+          "/attributes/@trigr": "Expert Review",
+          "Trigger": "Expert Review"
+        }
+      },
+      {
+        "id": "1f5e850a-e78b-49e2-93e2-3b2939324e50",
+        "parentId": null,
+        "content": "Data Privacy Framework - Finalized v2.1",
+        "fieldValues": {
+          "Name": "Data Privacy Framework - Finalized v2.1",
+          "Title": "Data Privacy Framework - Finalized v2.1",
+          "@docId": "Data Privacy & POPIA Compliance Framework",
+          "/attributes/@docId": "Data Privacy & POPIA Compliance Framework",
+          "Document": "Data Privacy & POPIA Compliance Framework",
+          "@evnt": "final",
+          "/attributes/@evnt": "final",
+          "Event": "final",
+          "@score": "95",
+          "/attributes/@score": "95",
+          "Health Score": "95",
+          "@detail": "All sections reviewed and approved. Published as Final v2.1.",
+          "/attributes/@detail": "All sections reviewed and approved. Published as Final v2.1.",
+          "Detail": "All sections reviewed and approved. Published as Final v2.1.",
+          "@trigr": "Manual Finalization",
+          "/attributes/@trigr": "Manual Finalization",
+          "Trigger": "Manual Finalization"
+        }
+      }
+    ]
+  }
+}

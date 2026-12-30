@@ -10,7 +10,7 @@ A ZAR provisioning ledger for municipal leave exposure, built for NKANGALA Distr
   <img alt="TypeScript 5.4.5" src="https://img.shields.io/badge/TYPESCRIPT-5.4.5-250533?style=flat-square&labelColor=03041d&logo=typescript&logoColor=48e1fd">
   <img alt="Tailwind CSS 3.4.17" src="https://img.shields.io/badge/TAILWIND-3.4.17-080a24?style=flat-square&labelColor=03041d&logo=tailwindcss&logoColor=48e1fd">
   <img alt="Taskade Genesis runtime" src="https://img.shields.io/badge/TASKADE-GENESIS-250533?style=flat-square&labelColor=03041d">
-  <img alt="72 tests passing" src="https://img.shields.io/badge/TESTS-72%20PASSING-080a24?style=flat-square&labelColor=03041d&logo=vitest&logoColor=f589d7">
+  <img alt="128 tests passing" src="https://img.shields.io/badge/TESTS-128%20PASSING-080a24?style=flat-square&labelColor=03041d&logo=vitest&logoColor=f589d7">
   <img alt="93.63% statement coverage" src="https://img.shields.io/badge/COVERAGE-93.63%25-250533?style=flat-square&labelColor=03041d">
   <img alt="POPIA governed" src="https://img.shields.io/badge/POPIA-GOVERNED-080a24?style=flat-square&labelColor=03041d">
 </p>
@@ -29,6 +29,13 @@ A ZAR provisioning ledger for municipal leave exposure, built for NKANGALA Distr
 </p>
 
 </div>
+
+> **Standalone build (2026-12-23).** The export now builds and runs entirely
+> offline from `apps/default` with Vite + React 18, a local Tri-Key data engine
+> (IndexedDB / localStorage), localized media and no Taskade servers or
+> `@taskade/*` packages. Sections below that describe the original
+> Taskade-hosted runtime are historical context; see `apps/default/README.md`
+> for the local runbook.
 
 ## The Vision
 
@@ -281,37 +288,46 @@ Priorities below are engineering assessments, not repository claims.
 
 ## Getting Started
 
-**Prerequisites:** Node.js 20 or newer and npm. CI runs on Node 22.
+**Prerequisites:** Node.js 20.11 or newer and npm. CI runs on Node 22.
+Ollama or LM Studio is optional (agent chat falls back to the offline responder).
+
+Root quality tooling and tests:
 
 ```bash
-npm install          # root quality tooling only
-npm test             # 72 unit tests across 4 files
+npm install          # root quality tooling
+npm test             # 128 unit tests across 15 files
 npm run test:coverage
 npm run typecheck    # dependency-free logic modules
 npm run check:syntax # esbuild parse of every app source file
 npm run test:watch   # watch mode while developing
 ```
 
-The last verified run produced 72 passing tests and the coverage table quoted above. The `apps/default` manifest depends on `@taskade/*` workspace packages that only resolve inside Taskade, so an install inside `apps/default` is not supported from this repository.
+Run the standalone app:
 
-<details>
-<summary>Last verified run · 2026-12-22</summary>
-
-```text
-Test Files  4 passed (4)
-     Tests  72 passed (72)
-
-Statements : 93.63% ( 294/314 )
-Branches   : 85.35% ( 169/198 )
-Functions  : 94.73% ( 54/57 )
-Lines      : 94.6%  ( 263/278 )
+```bash
+cd apps/default
+npm install
+npm run seed         # export -> src/data/*.json + public/media/
+npm run dev          # http://127.0.0.1:5173
+npm run build        # production bundle in apps/default/dist
+npm run preview
 ```
 
-</details>
+The app is fully self-contained: no `@taskade/*` packages, no Taskade gateway
+and no CDN assets. The seeder is idempotent and quarantines malformed export
+files instead of failing. See [apps/default/docs/MIGRATION.md](apps/default/docs/MIGRATION.md)
+for the migration decisions and [apps/default/README.md](apps/default/README.md)
+for the local runbook.
 
-**Configuration:** there are no runtime environment variables. Project, agent and flow identifiers, the seven divisions and the R50 000 threshold are literals in `apps/default/src/config/`. Changing one is a code change and requires a republish.
+**Configuration:** no runtime environment variables are required. Optional
+secret aliases for the local proxy shim live in `apps/default/.env.local`
+(`VITE_SECRET_<ALIAS>`) or the Settings vault. Project, agent and flow
+identifiers, the seven divisions and the R50 000 threshold are literals in
+`apps/default/src/config/`.
 
-**Deployment:** the app is published as a Taskade Genesis app. Custom domain, password protection, row scoping and visibility are platform settings. The operational runbook is [docs/OPERATIONS.md](docs/OPERATIONS.md).
+**Deployment:** any static host or the local Vite preview server can serve
+`apps/default/dist`. For a desktop executable, Electron or Tauri can package
+the same `dist/` output (optional, not included).
 
 <details>
 <summary><strong>Repository map</strong></summary>

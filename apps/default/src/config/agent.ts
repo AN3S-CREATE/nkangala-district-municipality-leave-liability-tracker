@@ -6,7 +6,6 @@
  */
 export const AGENT_ID = '01KWMW7B1PY21M18AXV35DMSYN';
 export const AGENT_NAME = 'ZAR Liability Auditor';
-export const AGENT_PUBLIC_URL = 'https://ndm-leave-liability.taskade.site/a/01KWMW7B1WKY4YTDZ7WPGW03FX';
 
 /**
  * Leave Data & Compliance Helper agent configuration.
@@ -17,4 +16,3 @@ export const AGENT_PUBLIC_URL = 'https://ndm-leave-liability.taskade.site/a/01KW
  */
 export const HELPER_AGENT_ID = '01KWN7KVDXGPJN72JJWYF26718';
 export const HELPER_AGENT_NAME = 'Leave Data & Compliance Helper';
-export const HELPER_AGENT_PUBLIC_URL = 'https://ndm-leave-liability.taskade.site/a/01KWN7KVE8TV9JBZ9PY5AG7XAK';

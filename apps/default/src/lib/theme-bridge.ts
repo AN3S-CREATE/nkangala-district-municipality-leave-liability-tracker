@@ -1,13 +1,13 @@
 /**
- * Listen for TASKADE_THEME_UPDATE messages from the parent Taskade editor
- * and apply CSS variable overrides to the document root in real-time.
- * Also responds to TASKADE_THEME_READ requests with current CSS variable values.
+ * Listen for THEME_UPDATE messages from a parent editor frame and apply CSS
+ * variable overrides to the document root in real-time. Also responds to
+ * THEME_READ requests with current CSS variable values.
  *
  * Theme overrides are injected via a <style> element rather than inline styles
  * so that both :root (light) and .dark selectors are properly handled.
  */
 
-const THEME_STYLE_ID = 'taskade-theme-overrides';
+const THEME_STYLE_ID = 'local-theme-overrides';
 
 /**
  * Parse an HSL string "H S% L%" into its numeric components.

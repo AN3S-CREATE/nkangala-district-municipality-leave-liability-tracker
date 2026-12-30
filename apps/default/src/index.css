@@ -1,5 +1,5 @@
-/* Tailwind CSS v3 */
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap');
+/* Tailwind CSS v3 - self-contained/offline: no remote font imports. */
+/* 'Open Sans' is used when installed locally; otherwise the system UI stack. */
 
 @tailwind base;
 @tailwind components;
@@ -144,7 +144,8 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+    outline-color: hsl(var(--ring) / 0.5);
   }
   body {
     @apply bg-background text-foreground antialiased;

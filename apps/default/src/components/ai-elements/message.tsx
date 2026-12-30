@@ -29,6 +29,7 @@ import {
   useState,
 } from "react";
 import { Streamdown } from "streamdown";
+import { boundedUrlTransform } from "@/lib/safe-url";
 
 export type MessageProps = HTMLAttributes<HTMLDivElement> & {
   from: UIMessage["role"];
@@ -331,6 +332,7 @@ export const MessageResponse = memo(
         className
       )}
       plugins={streamdownPlugins}
+      urlTransform={boundedUrlTransform}
       {...props}
     />
   ),

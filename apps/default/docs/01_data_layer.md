@@ -1,9 +1,20 @@
-# 01 - Data layer
+# 01 - Data layer (standalone)
 
-A Genesis app reads and writes its Taskade project rows through the data
-gateway at relative `/api/taskade/*` paths. The Director proxy injects the
-gateway token server-side; the app never handles credentials. Always use the
-typed helpers - never hand-roll gateway URLs.
+This app no longer talks to a Taskade gateway. Data lives on this
+workstation in the local Tri-Key engine.
+
+## Storage
+
+| Layer | Key / location |
+|---|---|
+| Seed bundle | `src/data/seed.json` |
+| Primary store | IndexedDB `genesis:idb:<spaceId>` |
+| Mirror / fallback | localStorage `genesis:local:db:<spaceId>` (only while <= 4 MB) |
+| Media | `public/media/<filename>` |
+
+First run hydrates the in-memory cache from IndexedDB, then localStorage, then
+the seed bundle. Writes persist asynchronously and dispatch
+`genesis-data-updated` on `window`.
 
 ## Project rows: `@/lib/genesis-data`
 
@@ -14,90 +25,58 @@ import {
 } from '@/lib/genesis-data';
 
 const rows = await getNodes(PROJECT_ID);                       // GenesisNode[]
-const status = getFieldValue(rows[0], 'Status');               // string | null
-const score = getFieldNumber(rows[0], 'Score') ?? 0;           // number, never NaN
-await createNode(PROJECT_ID, { Name: 'Maria', Status: 'New', parentId: rows[0].id });
-await updateNode(PROJECT_ID, rows[0].id, { Status: 'Contacted' }); // partial update
-await deleteNode(PROJECT_ID, rows[0].id);
+const status = getFieldValue(rows[0], 'Status', '/attributes/@sts9h');
+const score = getFieldNumber(rows[0], 'Score') ?? 0;           // never NaN
+const newId = await createNode(PROJECT_ID, { Name: 'Maria', Status: 'New' });
+await updateNode(PROJECT_ID, newId, { Status: 'Contacted' });
+await deleteNode(PROJECT_ID, newId);
 ```
 
 `GenesisNode`: `{ id: string; fieldValues: Record<string, string>; parentId: string | null }`.
 
-- `getNodes` returns ALL rows as one FLAT array. In a flat database (the common
-  case) every row has `parentId === null` - use the array as-is. NEVER filter by
-  `parentId` to find data rows: `rows.filter((r) => r.parentId !== null)` returns
-  an empty list and renders a blank app.
-- Read fields with `getFieldValue(row, ...keys)` / `getFieldNumber(row, ...keys)`,
-  not by indexing `fieldValues` directly. They fall back across multiple keys
-  (pass display name first, then field path) and `getFieldNumber` coerces safely
-  (null, never `NaN`, for missing or non-numeric values).
-
-## Field keys: display name vs field path (the compat gotcha)
-
-Each field value in `fieldValues` is emitted under BOTH keys when possible:
-
-| Key form | Example | When present |
-|---|---|---|
-| Field path | `/attributes/fields.1` | always (stable, internal) |
-| Display name | `Status` | only when the name is non-empty, UNIQUE across the project's fields, and not itself a field path |
-
-Consequences:
-
-- Two columns both named `Status` = ambiguous: the display-name key disappears
-  and only the field paths remain. Reads of `fieldValues['Status']` silently
-  return `undefined`.
-- Writes accept either key form. Matching is exact (case- and
-  whitespace-sensitive). Unknown or ambiguous keys are SILENTLY DROPPED, not
-  errored - a misspelled field name looks like a successful write that changed
-  nothing.
-- Prefer display names for readability; keep project field names unique.
+- `getNodes` returns ALL rows as one FLAT array - never filter by `parentId`.
+- Every value is mirrored under `@fieldId`, `/attributes/@fieldId` and the
+  field's display name. Reads fall back across all three.
+- Writes are validated: empty ids and prototype-pollution keys are rejected.
 
 ## Automations: `@/lib/genesis-flows`
 
 ```ts
 import { submitForm, runFlow } from '@/lib/genesis-flows';
 
-await submitForm(FLOW_ID, { name: 'Maria', email: 'maria@acme.com' }); // FORM-trigger flow
-await runFlow(FLOW_ID, { orderId: '789' });                            // WEBHOOK/MANUAL-trigger flow
+await submitForm(FLOW_ID, { name: 'Maria', email: 'maria@acme.com' });
+await runFlow(FLOW_ID, { orderId: '789' });
 ```
 
-Both return `{ flowRunId?: string }`. A WEBHOOK flow ending in an "HTTP
-response" action returns that body synchronously (then `flowRunId` is
-undefined); a non-2xx or non-JSON synchronous body throws.
+Flows execute locally via `@/lib/local-automations`: task create/update,
+local workspace reads, AI prompts (local model with offline fallback), HTTP
+actions through the egress guard, and a local email outbox. Unsupported
+actions log a WARN and are skipped.
 
-## Per-user data
+## Secrets: `GenesisClient.proxy()`
 
-- Wrapped in `<GenesisAuth>` (see `HOW_TO_USE.md`), the signed-in end-user's
-  identity is attached to gateway calls automatically (`gateway-auth.tsx`
-  patches fetch/XHR for same-origin gateway URLs only). Do not set
-  Authorization headers yourself.
-- The gateway delegates per-row authorization to the app by default. Client
-  code (e.g. `filterByOwner`) only changes what is RENDERED - the full row set
-  still reaches the browser. Real per-user privacy requires gateway row
-  scoping, enabled by the Taskade team; with it ON, `getNodes` already returns
-  only the verified user's rows.
-
-## Third-party APIs with keys: `GenesisClient.proxy()`
-
-Never embed an API key in app code. The proxy resolves a named Workspace
-Secret server-side and substitutes the literal `{{secret}}` placeholder:
+Import from `@taskade/genesis-client` - the Vite/TS alias points at
+`src/lib/genesis-client-shim.ts`.
 
 ```ts
 import { GenesisClient } from '@taskade/genesis-client';
 
-const taskade = new GenesisClient({ spaceId: SPACE_ID });
-const res = await taskade.proxy({
-  secretAlias: 'openai', // key name saved in Space Settings -> Secrets
+const client = new GenesisClient({ spaceId: 'local' });
+const res = await client.proxy({
+  secretAlias: 'openai',
   url: 'https://api.openai.com/v1/chat/completions',
   method: 'POST',
   headers: { Authorization: 'Bearer {{secret}}' },
   body: { model: 'gpt-4o-mini', messages: [{ role: 'user', content: 'Hi' }] },
 });
-const data = await res.json();
 ```
 
-Returns a normal `Response` for both 2xx and non-2xx upstream statuses; branch
-on `res.ok`. Use the proxy for any keyed third-party API; skip it for public
-open-data endpoints and for Taskade-internal calls (those use the helpers
-above). Tell the user to add the secret under Space Settings -> Secrets with
-the exact `secretAlias` name before the feature can work.
+`{{secret}}` resolves from `VITE_SECRET_<ALIAS>` in `.env.local` or the local
+Settings vault. Non-loopback hosts are blocked unless external egress is
+enabled in Local Settings. Values are never logged.
+
+## Per-user data
+
+Standalone mode is single-tenant local operator access (`GenesisAuth` +
+`useAuth` from `@/lib/genesis-auth`). Multi-profile switching can be enabled in
+Settings; the active profile's id is written to `Owner ID` on new ledger rows.

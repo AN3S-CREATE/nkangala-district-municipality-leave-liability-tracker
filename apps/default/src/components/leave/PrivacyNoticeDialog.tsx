@@ -53,19 +53,19 @@ export function PrivacyNoticeDialog({
           <section className="space-y-1">
             <h3 className="font-semibold text-foreground">Access control</h3>
             <p>
-              Access requires a signed-in municipal account. Ledger and document
-              records are scoped to the owning official by the platform&apos;s
-              row-scoping configuration, and ledger/document reads and writes go
-              through the authenticated municipal gateway.
+              This standalone installation runs on a municipal workstation. Access is restricted to
+              the local operator profile configured in Settings; all ledger and document records
+              stay in this browser&apos;s local storage (IndexedDB / localStorage) on this device.
             </p>
           </section>
 
           <section className="space-y-1">
             <h3 className="font-semibold text-foreground">Retention</h3>
             <p>
-              Ledger records remain in the municipality&apos;s Taskade workspace for the period
-              determined by the municipality&apos;s records-retention schedule. Local CSV exports are
-              the user&apos;s responsibility and should be deleted when no longer needed.
+              Ledger records remain on this workstation for the period determined by the
+              municipality&apos;s records-retention schedule. Use Settings → Data to export, import or
+              reset the local workspace. CSV/JSON exports are the user&apos;s responsibility and should
+              be deleted when no longer needed.
             </p>
           </section>
 

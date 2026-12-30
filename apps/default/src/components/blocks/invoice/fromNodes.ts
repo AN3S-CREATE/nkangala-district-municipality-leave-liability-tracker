@@ -42,7 +42,7 @@ export interface InvoiceFieldMap {
   billToAddress?: string;
   /** Optional field key (`Number()`-coerced) read for the `taxRate`. */
   taxRate?: string;
-  /** Optional field key read for the `currency` (ISO code, e.g. "USD"). */
+  /** Optional field key read for the `currency` (ISO code, e.g. "ZAR"). */
   currency?: string;
   /** Field key read for each line item's `description`. */
   lineDescription: string;
@@ -126,5 +126,5 @@ export const SERVICE_PRO_INVOICE: InvoiceCardProps['invoice'] = {
     { id: 'li-5', description: 'Permit + inspection fee', qty: 1, unitPrice: 120 },
   ],
   taxRate: 0.0825,
-  currency: 'USD',
+  currency: 'ZAR',
 };

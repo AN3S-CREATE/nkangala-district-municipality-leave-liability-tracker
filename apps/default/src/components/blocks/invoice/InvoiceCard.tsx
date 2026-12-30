@@ -93,7 +93,7 @@ function statusBucketFor(status: string): StatusBucket {
  */
 function formatMoney(amount: number, currency: string): string {
   const safe = Number.isFinite(amount) ? amount : 0;
-  return new Intl.NumberFormat(undefined, {
+  return new Intl.NumberFormat('en-ZA', {
     style: 'currency',
     currency,
   }).format(safe);
@@ -111,7 +111,7 @@ function formatMoney(amount: number, currency: string): string {
  * Buttons are not rendered.
  */
 export function InvoiceCard({ invoice, onMarkPaid, onSend, className }: InvoiceCardProps) {
-  const currency = invoice.currency ?? 'USD';
+  const currency = invoice.currency ?? 'ZAR';
   const taxRate =
     typeof invoice.taxRate === 'number' && Number.isFinite(invoice.taxRate) ? invoice.taxRate : 0;
 

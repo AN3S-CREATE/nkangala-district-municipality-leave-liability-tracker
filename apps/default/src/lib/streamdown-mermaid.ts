@@ -1,15 +1,10 @@
 /**
- * Custom Streamdown diagram plugin that loads Mermaid from CDN.
+ * Offline Mermaid fallback for Streamdown.
  *
- * Drop-in replacement for `@streamdown/mermaid` that avoids bundling the
- * full mermaid library (~83 esbuild chunks for all diagram types).
- * Instead, mermaid is loaded on demand from esm.sh CDN.
- *
- * @see https://github.com/taskade/taskcade/issues/26056
+ * No diagram engine is loaded from a CDN. Diagrams render as a readable,
+ * syntax-safe SVG preview of their source, so the app stays 100% offline.
  */
-
-const MERMAID_VERSION = "11.14.0";
-const MERMAID_CDN_URL = `https://esm.sh/mermaid@${MERMAID_VERSION}`;
+import type { DiagramPlugin } from 'streamdown';
 
 interface MermaidConfig {
   startOnLoad?: boolean;
@@ -22,65 +17,60 @@ interface MermaidConfig {
 
 interface MermaidInstance {
   initialize: (config: MermaidConfig) => void;
-  render: (
-    id: string,
-    source: string
-  ) => Promise<{
-    svg: string;
-  }>;
+  render: (id: string, source: string) => Promise<{ svg: string }>;
 }
 
 const DEFAULT_CONFIG: MermaidConfig = {
   startOnLoad: false,
-  theme: "default",
-  securityLevel: "strict",
-  fontFamily: "monospace",
+  theme: 'default',
+  securityLevel: 'strict',
+  fontFamily: 'monospace',
   suppressErrorRendering: true,
 };
 
-// Singleton: CDN module promise
-let mermaidModulePromise: Promise<{ default: MermaidInstance }> | null = null;
-let initialized = false;
-
-function getMermaidModule(): Promise<{ default: MermaidInstance }> {
-  if (!mermaidModulePromise) {
-    mermaidModulePromise = import(
-      /* @vite-ignore */ MERMAID_CDN_URL
-    ) as Promise<{ default: MermaidInstance }>;
-  }
-  return mermaidModulePromise;
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 }
 
-/**
- * CDN-based Mermaid diagram plugin for Streamdown.
- *
- * Implements the `DiagramPlugin` interface expected by Streamdown.
- */
-export const mermaid = {
-  name: "mermaid" as const,
-  type: "diagram" as const,
-  language: "mermaid",
+function renderPreview(id: string, source: string): { svg: string } {
+  const lines = source.replace(/\r\n?/g, '\n').split('\n').slice(0, 40);
+  const lineHeight = 18;
+  const width = 820;
+  const height = 56 + lines.length * lineHeight;
+  const safeId = escapeXml(id.replace(/[^A-Za-z0-9_-]/g, '-'));
+  const body = lines
+    .map(
+      (line, index) =>
+        `<text x="14" y="${52 + index * lineHeight}" font-family="monospace" font-size="12" fill="#334155">${escapeXml(line)}</text>`,
+    )
+    .join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" id="${safeId}" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Mermaid diagram source">
+  <rect width="100%" height="100%" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="14" y="24" font-family="sans-serif" font-size="13" font-weight="600" fill="#0f172a">Mermaid diagram (offline source preview)</text>
+  ${body}
+</svg>`;
+  return { svg };
+}
+
+/** Local Mermaid-compatible plugin for Streamdown. */
+export const mermaid: DiagramPlugin = {
+  name: 'mermaid' as const,
+  type: 'diagram' as const,
+  language: 'mermaid',
 
   getMermaid(config?: MermaidConfig): MermaidInstance {
     const mergedConfig = { ...DEFAULT_CONFIG, ...config };
-
     return {
       initialize(overrides: MermaidConfig) {
-        // Will be applied when the CDN module loads
         Object.assign(mergedConfig, overrides);
-        initialized = false; // Force re-init with new config
       },
-
       async render(id: string, source: string): Promise<{ svg: string }> {
-        const mod = await getMermaidModule();
-        const m = mod.default;
-
-        if (!initialized) {
-          m.initialize(mergedConfig);
-          initialized = true;
-        }
-
-        return m.render(id, source);
+        return renderPreview(id, source);
       },
     };
   },

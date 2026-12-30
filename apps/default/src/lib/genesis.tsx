@@ -1,10 +1,24 @@
-import type {
-  LogFunction,
-  LoggerEntryInput,
-  SpaceAppLogLifecycleData,
-} from '@taskade/parade-shared';
 import * as React from 'react';
 import { ErrorBoundary as ReactErrorBoundary } from 'react-error-boundary';
+
+// ---------------------------------------------------------------------------
+// Local lifecycle-log types (formerly provided by the Taskade template package)
+// ---------------------------------------------------------------------------
+
+export interface SpaceAppLogLifecycleData {
+  code?: string;
+  message?: string;
+  stack?: string;
+  [key: string]: unknown;
+}
+
+export interface LoggerEntryInput {
+  level: 'debug' | 'info' | 'warn' | 'error';
+  message: string;
+  data?: SpaceAppLogLifecycleData;
+}
+
+export type LogFunction = (entry: LoggerEntryInput) => void;
 
 // ---------------------------------------------------------------------------
 // Lifecycle logger (injected by Director Preview via window global)
@@ -41,7 +55,7 @@ export function reportGenesisError(
   error: unknown,
   componentStack?: string | null,
 ) {
-  getGenesisAppLifecycleLogger()?.log({
+  const entry: LoggerEntryInput = {
     level: 'error',
     message: 'Runtime Error',
     data: {
@@ -50,8 +64,17 @@ export function reportGenesisError(
       stack: [error instanceof Error ? error.stack : undefined, componentStack]
         .filter(Boolean)
         .join('\n'),
-    } satisfies SpaceAppLogLifecycleData,
-  } satisfies LoggerEntryInput);
+    },
+  };
+  const logger = getGenesisAppLifecycleLogger();
+  if (logger != null) {
+    logger.log(entry);
+    return;
+  }
+  // Standalone mode: no Director Preview logger is injected, so the error is
+  // kept on the local console instead of being sent to a remote telemetry API.
+  // eslint-disable-next-line no-console
+  console.error('[Genesis] Runtime error', entry);
 }
 
 // ---------------------------------------------------------------------------

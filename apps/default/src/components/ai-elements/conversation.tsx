@@ -101,10 +101,7 @@ export const ConversationScrollButton = ({
 };
 
 const getMessageText = (message: UIMessage): string =>
-  message.parts
-    .filter((part) => part.type === "text")
-    .map((part) => part.text)
-    .join("");
+  message.parts.map((part) => (part.type === "text" ? part.text : "")).join("");
 
 export type ConversationDownloadProps = Omit<
   ComponentProps<typeof Button>,

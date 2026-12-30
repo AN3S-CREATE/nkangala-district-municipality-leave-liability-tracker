@@ -38,7 +38,7 @@ export function AuthLoadingScreen() {
             <Skeleton className="h-2 w-24 rounded-full" />
           </div>
           <p className="sr-only" role="status">
-            Signing you in…
+            Opening the local workspace…
           </p>
         </div>
       </div>
@@ -99,8 +99,8 @@ export function SignInScreen({ onSignIn }: { onSignIn: () => void }) {
             HR Leave Liability Provisioning
           </p>
           <p className="max-w-sm pt-2 text-sm text-muted-foreground">
-            This system contains confidential employee data protected under POPIA. Please sign in
-            to continue.
+            This system contains confidential employee data protected under POPIA. Continue to
+            unlock the local workspace on this workstation.
           </p>
         </div>
         <Button
@@ -109,7 +109,7 @@ export function SignInScreen({ onSignIn }: { onSignIn: () => void }) {
           className="gap-2 bg-[hsl(var(--gold))] font-bold text-[hsl(var(--gold-foreground))] shadow-md transition-all hover:bg-[hsl(var(--gold-hover))] hover:shadow-lg"
         >
           <LogIn className="size-4" />
-          Sign in to continue
+          Continue to workspace
         </Button>
       </div>
     </div>

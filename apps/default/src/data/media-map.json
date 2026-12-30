@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-23T05:12:47.770Z",
+  "assets": {
+    "space-files/38cd3c8d-4a1e-484a-ba58-b8fe0d36b6c9": {
+      "id": "space-files/38cd3c8d-4a1e-484a-ba58-b8fe0d36b6c9",
+      "url": "/media/NKANGALA%20District%20Municipality.png",
+      "filename": "NKANGALA District Municipality.png",
+      "sourceUuid": "240c8d15-9488-4693-aa3f-5a655b4f5e69",
+      "s3KeyOriginal": "space-files/38cd3c8d-4a1e-484a-ba58-b8fe0d36b6c9/original/NKANGALA District Municipality.png",
+      "kind": "image",
+      "name": "NKANGALA District Municipality.png",
+      "mimeType": "image/png",
+      "size": 2875175,
+      "sha256": "ba312b8d84a71b89780ff6b6155d9cb6ec593def88a1db1585739b1abf71feca"
+    },
+    "space-files/b3f44956-f080-4eea-aa1f-6ad7fd5ac348": {
+      "id": "space-files/b3f44956-f080-4eea-aa1f-6ad7fd5ac348",
+      "url": "/media/4b15c3e0-NKANGALA%20District%20Municipality.png",
+      "filename": "4b15c3e0-NKANGALA District Municipality.png",
+      "sourceUuid": "4b15c3e0-0d6c-4680-8c66-420d303b4ced",
+      "s3KeyOriginal": "space-files/b3f44956-f080-4eea-aa1f-6ad7fd5ac348/original/NKANGALA District Municipality.png",
+      "kind": "image",
+      "name": "NKANGALA District Municipality.png",
+      "mimeType": "image/png",
+      "size": 531638,
+      "sha256": "bb328a3aaf64fd62d920b87999d826255de2ffc4d9a89d60cf3552289d7ab459"
+    },
+    "space-files/5738f3db-9f6e-40ce-a71d-c20aa4c8381d": {
+      "id": "space-files/5738f3db-9f6e-40ce-a71d-c20aa4c8381d",
+      "url": "/media/Screenshot%202026-07-06%20055153.png",
+      "filename": "Screenshot 2026-07-06 055153.png",
+      "sourceUuid": "4ef95979-c16e-4298-852c-bafc9ddcfbff",
+      "s3KeyOriginal": "space-files/5738f3db-9f6e-40ce-a71d-c20aa4c8381d/original/Screenshot 2026-07-06 055153.png",
+      "kind": "image",
+      "name": "Screenshot 2026-07-06 055153.png",
+      "mimeType": "image/png",
+      "size": 43814,
+      "sha256": "4e3b63853808a8de8f51b93018d6f93eefdbde3ba7fd6ead32b33e560d797015"
+    },
+    "space-files/05bb8b6f-0df7-46ba-8ec4-5b43d7870f4b": {
+      "id": "space-files/05bb8b6f-0df7-46ba-8ec4-5b43d7870f4b",
+      "url": "/media/Employee%20Leave%20Ledger.md",
+      "filename": "Employee Leave Ledger.md",
+      "sourceUuid": "737db1ec-0a22-4c7e-b28f-9f9fc218d263",
+      "s3KeyOriginal": "space-files/05bb8b6f-0df7-46ba-8ec4-5b43d7870f4b/original/Employee Leave Ledger.md",
+      "kind": "document",
+      "name": "Employee Leave Ledger.md",
+      "mimeType": "text/markdown",
+      "size": 586,
+      "sha256": "0ef9d681b88095fb2bb2baf717a45618bdac10f21a4716ecda1cabe8c20329a2"
+    }
+  }
+}

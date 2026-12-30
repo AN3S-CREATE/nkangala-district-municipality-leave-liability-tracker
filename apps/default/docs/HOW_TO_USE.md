@@ -1,9 +1,10 @@
-# Genesis Base Template v2 - AI Development Guide
+# Standalone App Guide (NKANGALA Leave Liability Tracker)
 
-> Focused per-topic chapters live in this folder - see [docs/README.md](./README.md)
-> (data layer, theming, routing, agent chat, preview vs published). The agent
-> quick contract is the package-root `AGENTS.md`. This file remains the
-> comprehensive single-pass guide.
+> This app runs **locally/offline** (no Taskade cloud runtime). For the actual
+> data/automation contract see [01_data_layer.md](./01_data_layer.md) and
+> [04_agent_chat.md](./04_agent_chat.md). For run/build commands see
+> [`../README.md`](../README.md). The sections below are generic component/style
+> reference; ignore any hosted-runtime assumptions.
 
 ## Core Rules
 
@@ -16,153 +17,78 @@
 
 ```
 src/
-├── App.tsx                    # Root component (start here)
-├── main.tsx                   # Entry point (don't modify)
-├── index.css                  # Tailwind + CSS variables
-├── components/ui/             # Base UI components (Button, Dialog, etc.)
-├── components/ai-elements/    # Pre-built AI chat UI components
-└── lib/
-    ├── utils.ts               # cn() utility
-    └── agent-chat/v2/         # Agent Chat SDK (useChat + createAgentChat)
+  App.tsx                    # Root component (start here)
+  main.tsx                   # Entry point (don't modify)
+  index.css                  # Tailwind + CSS variables
+  components/ui/             # Base UI components (Button, Dialog, etc.)
+  components/ai-elements/    # AI/chat UI primitives
+  components/leave/          # Leave-liability domain UI
+  components/settings/       # Local settings/secrets panel
+  lib/
+    genesis-data/            # Local Tri-Key data engine
+    genesis-flows/           # Local flow/automation engine
+    local-chat.ts            # Local agent chat + offline fallback
+    local-llm.ts             # Local OpenAI-compatible LLM client
+    local-settings.ts        # Local settings/secrets store
 ```
 
-## Available Dependencies
+## Available Dependencies (actual)
 
 ### Core
-
-- react 18.3, react-dom 18.3, typescript 5.4, tailwindcss 3.4
+- react 18.3, react-dom 18.3, typescript 5.4, vite 5.4, tailwindcss 3.4
 
 ### UI & Styling
-
-- **@radix-ui/react-\*** - Dialog, Dropdown Menu, Select, Switch, Tabs, Tooltip, Progress, Separator
-- **lucide-react** 0.542 - Icons (1000+ available)
-- **framer-motion** 12.9 - Animations
-- **next-themes** 0.4 - Dark mode
+- **@radix-ui/react-*** - Dialog, Select, Switch, Tabs, Tooltip, etc.
+- **lucide-react** - Icons
+- **framer-motion** / **motion** - Animation
+- **next-themes** - Dark mode (ThemeProvider mounted in `src/main.tsx`)
 - **tailwind-merge** + **clsx** - `cn()` utility
-- **class-variance-authority** 0.7 - Variant styling
-- **@radix-ui/colors** 3.0 - Color system
+- **class-variance-authority** - Variant styling
 
-### Forms & Validation
+### Forms, State, Data
+- **react-hook-form** + **@hookform/resolvers** + **zod** - Forms/validation
+- **zustand** - State management
+- **recharts** - Charts
+- **papaparse** - CSV import/export
 
-- **react-hook-form** 7.54 + **@hookform/resolvers** 3.4
-- **zod** 3.25 - Schema validation
+### Local AI / Chat UI
+- **ai** - AI SDK core types used by local chat plumbing
+- **streamdown** (+ plugins) - Markdown rendering
+- **@/components/ai-elements/** - Chat UI primitives (conversation/message/prompt)
+- **use-stick-to-bottom** - Chat scroll behavior
 
-### State & Routing
+> Note: this standalone app does **not** use react-router-dom, axios, react-oidc-context, or a hosted agent-chat SDK.
 
-- **zustand** 4.5 - State management
-- **react-router-dom** 6.30 - Routing
-- **react-oidc-context** 3.3 - OIDC auth client
-- **axios** 1.12 - HTTP client
+## Authentication / Operator Identity (standalone)
 
-### UI Components
+This app runs offline in local mode. `GenesisAuth` (`@/lib/genesis-auth`) provides a local signed-in operator identity (no remote login, no cloud gateway). Use `useAuth()` to read the active local user for row stamping (e.g. Owner ID) and optional local profile filtering.
 
-- **cmdk** 1.1 - Command palette
-- **sonner** 2.0 - Toasts
-- **@hello-pangea/dnd** 18.0 - Drag & drop
-- **@formkit/auto-animate** 0.8 - Auto animations
-- **react-textarea-autosize** 8.5 - Auto-growing textarea
-- **react-intersection-observer** 9.16 - Visibility detection
-- **react-error-boundary** 5.0 - Error boundaries
+- No hosted OIDC flow is required.
+- Data reads/writes go to the local Tri-Key engine (`src/lib/genesis-data/client.ts`), not a hosted API.
+- Secrets are local (Settings > Secrets / `VITE_SECRET_*`) and never embedded in UI code.
 
-### Content & Data
+## External APIs & secrets (local, bounded)
 
-- **react-markdown** 10.1 + **remark-gfm** 4.0 - Markdown
-- **recharts** 2.15 - Charts
-- **date-fns** 4.1 - Date utilities
+For a third-party API that requires a key, use `GenesisClient.proxy()` from `@taskade/genesis-client` (local shim: `src/lib/genesis-client-shim.ts`). The raw key is never embedded in UI code.
 
-### AI Chat
-
-- **@ai-sdk/react** - `useChat` hook for AI chat interfaces
-- **ai** - AI SDK core (types, transports)
-- **ai-elements** - Pre-built chat UI components at `@/components/ai-elements/`
-- **ulidx** - ULID generation for message IDs
-
-## Authentication (OIDC)
-
-A pre-built auth wrapper is available at `@/lib/genesis-auth`. Use it instead of configuring `AuthProvider` manually.
-
-### When to add auth
-
-Add auth when the app needs to identify individual users (login, signup, per-user data, multi-user features).
-Do NOT add auth for single-purpose tools with no user concept.
-
-### Usage
-
-```tsx
-import { GenesisAuth } from '@/lib/genesis-auth';
-
-function App() {
-  return (
-    <GenesisAuth>
-      <ProtectedApp />
-    </GenesisAuth>
-  );
-}
-```
-
-Access user profile after login:
-
-```tsx
-import { useAuth } from 'react-oidc-context';
-
-function Profile() {
-  const auth = useAuth();
-  if (!auth.isAuthenticated) {
-    return <button onClick={() => auth.signinRedirect()}>Sign in</button>;
-  }
-  const { email, name, preferred_username, sub } = auth.user?.profile ?? {};
-  return <div>Hello {name}</div>;
-}
-```
-
-- `auth.signinRedirect()` — trigger login (Genesis provides the login/signup UI)
-- `auth.signoutRedirect()` — logout
-- `auth.isAuthenticated` — check login state
-- `auth.user?.profile` — `{ email, name, preferred_username, sub }`
-
-Do not build custom login forms or custom auth flows unless explicitly asked.
-
-### Project data is auto-authenticated
-
-When the app is wrapped in `<GenesisAuth>`, the signed-in user's identity is attached automatically to Taskade project data calls (the `/api/taskade/...` gateway). You do not need to set an `Authorization` header on those calls yourself; just `fetch`/`axios` them as usual. Third-party APIs are never sent this token (use the Workspace Secrets proxy below for those).
-
-## External APIs (Workspace Secrets)
-
-For any third-party API that requires an API key, use `GenesisClient.proxy()` from `@taskade/genesis-client`. Never embed the raw key in client code — the proxy resolves a named secret server-side and substitutes `{{secret}}` into the URL and headers.
-
-### Usage
-
-```tsx
+```ts
 import { GenesisClient } from '@taskade/genesis-client';
 
-const taskade = new GenesisClient({ spaceId: SPACE_ID });
+const client = new GenesisClient({ spaceId: 'local' });
 
-const res = await taskade.proxy({
-  secretAlias: 'openai', // matches the Key saved in Space Settings → Secrets
+const res = await client.proxy({
+  secretAlias: 'openai', // matches VITE_SECRET_OPENAI or a Settings > Secrets entry
   url: 'https://api.openai.com/v1/chat/completions',
   method: 'POST',
-  headers: { Authorization: 'Bearer {{secret}}' }, // {{secret}} substituted server-side
+  headers: { Authorization: 'Bearer {{secret}}' }, // {{secret}} substituted locally
   body: { model: 'gpt-4o-mini', messages: [{ role: 'user', content: 'Hi' }] },
 });
 const data = await res.json();
 ```
 
-- The `{{secret}}` placeholder is a literal string — leave it as-is, the server replaces it.
-- Returns the raw upstream `Response`; call `.json()`, `.text()`, `.arrayBuffer()` etc.
-- Works identically in preview and in published apps.
-
-### When to use the proxy
-
-- **Yes**: any third-party API requiring an API key (LLM providers, payments, email, SMS, paid weather/maps tiers).
-- **No**: public open-data endpoints (no key needed); Taskade-internal endpoints (project/automation/agent); APIs already exposed through an Automation flow piece.
-
-### Before the app can use a new secret
-
-Tell the user, in chat, to:
-
-1. Open **Space Settings → Secrets**.
-2. Add a secret with the exact key name you used in `secretAlias` (e.g. `openai`, `stripe`, `resend`).
-3. Set spending limits in the provider's dashboard — calls are charged to **their** provider account, not Taskade.
+- `{{secret}}` is substituted locally from `VITE_SECRET_<ALIAS>` (`.env.local`) or the local Secrets vault (Settings).
+- **Bounded egress (default):** non-loopback hosts are blocked unless "Allow external API hosts" is enabled in **Settings > Data**. Loopback (`127.0.0.1`/`localhost`) is allowed for local model servers.
+- The local LLM chat uses the configured endpoint/model in **Settings > Local AI** and falls back to a grounded offline responder when no local model is reachable (or when "Enable local AI model" is off).
 
 ## Pre-built Components
 
@@ -177,7 +103,7 @@ Tell the user, in chat, to:
 - `Reasoning`, `ReasoningTrigger`, `ReasoningContent` — Collapsible thinking display
 - `CodeBlock` — Syntax-highlighted code with copy button
 
-See `src/lib/agent-chat/v2/README.md` for full Agent Chat SDK docs + AI Elements usage examples.
+See `src/lib/local-chat.ts` and `src/components/blocks/agent-chat/FloatingAgentChat.tsx` for the local chat implementation.
 
 Create custom components freely in `src/components/` using Radix UI primitives.
 
@@ -221,7 +147,7 @@ Use semantic color classes (automatically supports light/dark mode):
 
 ### Routing
 
-- Use `react-router-dom` with `BrowserRouter`, `Routes`, `Route`
+- This app is currently a single-view app (no react-router-dom dependency). Add routing only if needed.
 
 ### State Management
 
@@ -240,10 +166,10 @@ Use semantic color classes (automatically supports light/dark mode):
 - A next-themes `ThemeProvider` (`attribute="class"`, `defaultTheme="dark"`) is already pre-mounted in `src/main.tsx`. Do NOT mount a second provider
 - Build theme toggles with the `useTheme()` hook (from `next-themes` or the `@/hooks/use-theme` shim); the theme applies via the `.dark` class
 
-### HTTP
+### HTTP / External Calls
 
-- Use `axios` for API calls
+- Prefer local/offline data flows. For optional external APIs use `GenesisClient.proxy()` (bounded egress, local secret substitution).
 
 ## Summary
 
-React 18 + TypeScript + Tailwind CSS template. Work only in `src/`. Use Radix UI primitives for accessible components, Zustand for state, React Router for routing, react-hook-form + Zod for forms, Lucide for icons. Build custom components as needed.
+Standalone React 18 + TypeScript + Vite + Tailwind app. Work only in `src/`. Use Radix UI primitives, local Tri-Key data/flow engines, and local/offline chat fallback. Keep the app portable and offline-capable by default.

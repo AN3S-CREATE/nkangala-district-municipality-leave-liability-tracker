@@ -9,7 +9,8 @@ hand-author.
 
 All blocks are presentational and props-driven: data in via props, events out
 via callbacks. They never fetch (one sanctioned exception: `FloatingAgentChat`
-delegates all network to `@/lib/agent-chat/v2`). Import from
+delegates all model/network access to `@/lib/local-chat` and the bounded
+egress guard). Import from
 `@/components/blocks`.
 
 ## Rules (when a block IS used)

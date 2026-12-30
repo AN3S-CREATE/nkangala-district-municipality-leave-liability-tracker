@@ -1,0 +1,60 @@
+{
+  "spaceId": "clr8slhpxirn8c7p",
+  "spaceName": "NKANGALA District Municipality: Leave Liability Tracker",
+  "generatedAt": "2026-12-23T05:12:47.770Z",
+  "source": {
+    "exportVersion": "1.1",
+    "exportedAt": "2026-12-02T08:24:50.794Z",
+    "apps": [
+      "default"
+    ]
+  },
+  "counts": {
+    "projectsDiscovered": 11,
+    "projectsMigrated": 10,
+    "buildLogsSkipped": 1,
+    "rows": 77,
+    "agents": 9,
+    "flows": 5,
+    "mediaFiles": 4,
+    "mediaDeduplicated": 0
+  },
+  "decisions": [
+    {
+      "stage": "S1",
+      "code": "build-log-skipped",
+      "message": "Skipped build-log project PQ3SKTJwiQi66Ksm (TASKS.md, no database fields)",
+      "detail": {
+        "projectId": "PQ3SKTJwiQi66Ksm"
+      }
+    },
+    {
+      "stage": "S1",
+      "code": "schemaless-project-retained",
+      "message": "Project oQdvzJ6cBkCPCasG has no fields but is not a TASKS.md build log; retained as free-text rows",
+      "detail": {
+        "projectId": "oQdvzJ6cBkCPCasG",
+        "rows": 29
+      }
+    },
+    {
+      "stage": "S4",
+      "code": "ui-stub-audit-clean",
+      "message": "No simulated upload dropzones, placeholder links or unwired action buttons were found; nothing to wire."
+    },
+    {
+      "stage": "S2",
+      "code": "media-name-collision",
+      "message": "media/4b15c3e0-0d6c-4680-8c66-420d303b4ced: filename \"NKANGALA District Municipality.png\" already used by different content; stored as \"4b15c3e0-NKANGALA District Municipality.png\"",
+      "detail": {
+        "uuid": "4b15c3e0-0d6c-4680-8c66-420d303b4ced",
+        "id": "space-files/b3f44956-f080-4eea-aa1f-6ad7fd5ac348"
+      }
+    }
+  ],
+  "fieldCollisions": [],
+  "quarantined": [],
+  "warnings": [
+    "media/31665c8d-d461-4cf1-b203-411254e1ee66: no binary sibling found, asset space-files/12db5331-c4b4-4ec1-ae75-88efeb649c3a skipped"
+  ]
+}

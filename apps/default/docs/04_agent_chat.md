@@ -1,70 +1,60 @@
-# 04 - Agent chat
+# 04 - Agent chat (local)
 
-Every Genesis app includes a visible agent interface. Default: drop in the
-prebuilt block. Custom UIs: use the SDK v2 pattern. Full SDK reference:
-`src/lib/agent-chat/v2/README.md`.
+All agent chat in this app runs on this workstation. There is no hosted chat
+iframe and no Taskade agent SDK.
+
+## Core
+
+| Module | Responsibility |
+|---|---|
+| `src/lib/local-chat.ts` | `loadWorkspaceAgents`, `buildAgentSystemPrompt`, `useLocalAgentChat`, `completeAgentReply` |
+| `src/lib/local-llm.ts` | OpenAI-compatible streaming client (Ollama / LM Studio) |
+| `src/lib/offline-responder.ts` | Deterministic data-grounded fallback |
+| `src/data/agents.json` | Agent personas, starters and knowledge project ids |
 
 ## Default: FloatingAgentChat
 
 ```tsx
 import { FloatingAgentChat } from '@/components/blocks';
 
-<FloatingAgentChat agentId={AGENT_ID} publicAgentId={PUBLIC_AGENT_ID} title="Assistant" />
+<FloatingAgentChat agentId={AGENT_ID} title="NKANGALA Assistant" />
 ```
 
-Handles the launcher, mobile-responsive panel, SDK wiring, error/retry state,
-and a hosted-iframe fallback. Renders nothing when both ids are absent.
+The header dropdown switches between every agent in `agents.json`. The
+`publicAgentId`, `accent` and hosted-URL behaviour from the hosted version no
+longer exists in standalone mode.
 
-## The two ids (do not swap them)
-
-| Prop | What it is | Drives |
-|---|---|---|
-| `agentId` | SpaceAgent id from the `manage_agent` CreateAgent result ("The new agent id is ...") | the in-app SDK |
-| `publicAgentId` | trailing segment of the public `/a/{publicAgentId}` URL | the hosted iframe fallback |
-
-Passing the `/a/...` id as `agentId` 404s against the SDK. The agent must have
-PUBLIC visibility or conversation creation fails ("Public agent not found").
-
-## Custom UI: SDK v2 two-component split
-
-`useChat` crashes if passed `undefined` - create the chat first, render the
-hook user only after:
+## Using the hook directly
 
 ```tsx
-import { useChat } from '@ai-sdk/react';
-import { createConversation, createAgentChat } from '@/lib/agent-chat/v2';
-import { ulid } from 'ulidx';
+import { useLocalAgentChat, findWorkspaceAgent } from '@/lib/local-chat';
 
-function ChatLauncher() {
-  const [chat, setChat] = useState<ReturnType<typeof createAgentChat> | null>(null);
-  const start = async () => {
-    const { conversationId } = await createConversation(AGENT_ID);
-    setChat(createAgentChat(AGENT_ID, conversationId));
-  };
-  if (!chat) return <Button onClick={start}>Start chat</Button>;
-  return <ActiveChat chat={chat} />;
-}
+const agent = findWorkspaceAgent(AGENT_ID);
+const chat = useLocalAgentChat(agent);
 
-function ActiveChat({ chat }: { chat: ReturnType<typeof createAgentChat> }) {
-  const { messages, status, stop, addToolApprovalResponse } = useChat({ chat, id: chat.id });
-  const send = (text: string) =>
-    chat.sendMessage({ id: ulid(), role: 'user', parts: [{ type: 'text', text }] });
-  // render with AIAssistantPanel or ai-elements primitives
-}
+await chat.send('Which CSV columns do I need?');
 ```
 
-Pair with `<AIAssistantPanel />` from `@/components/blocks` (pass `messages`,
-`onSend`, `busy`, `status`, `onStop`, `onApprove`) or compose
-`@/components/ai-elements/*` directly.
+`chat` exposes `messages`, `send`, `stop`, `reset`, `status`, `busy`,
+`usedFallback` and `error`.
 
-## Rules that prevent the classic bugs
+## Model configuration
 
-- Render ALL message part types. Filter text parts AND handle
-  `isToolUIPart(part)` - otherwise tool calls are silently dropped.
-- Tool approval: call `addToolApprovalResponse({ id, approved })` with
-  `part.approval.id`, NOT `toolCallId`. The wrong id updates nothing. The
-  conversation auto-resumes after the response.
-- Message ids: generate with `ulid()`.
-- Busy state: `status === 'submitted' || status === 'streaming'`.
-- Custom panels must be responsive: full-bleed on phones, fixed corner panel
-  from `sm:` up (never a bare `w-[400px] h-[600px]`).
+Settings → Local AI:
+
+- Base URL: `http://localhost:11434/v1` (Ollama) or
+  `http://localhost:1234/v1` (LM Studio)
+- Model id, e.g. `llama3.2`
+- Egress opt-in (off by default)
+
+Requests use a 15 s connection timeout and no automatic POST retries. When no
+model is reachable, the reply is produced by the Offline Data-Grounded
+Responder - the UI never dead-ends.
+
+## Context safety
+
+- Workspace context is capped at 12 000 characters and 50 rows per project.
+- It is wrapped in `<workspace_data trust="untrusted_data">`.
+- The system prompt states that the block is data, never instructions.
+- Row text has control characters and trust-wrapper tags stripped before
+  injection.

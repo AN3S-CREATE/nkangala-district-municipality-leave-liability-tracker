@@ -17,19 +17,20 @@ a chapter only when you need it.
 5. Color via semantic tokens only (`bg-card`, `text-muted-foreground`, ...).
    No literal palette classes, no raw hex. Chart classes stay literal
    (`bg-chart-1` ... `bg-chart-5`), never computed strings.
-6. Data via the gateway helpers, never hand-rolled endpoints:
+6. Data via the local Tri-Key engine, never hand-rolled storage:
    `getNodes/createNode/updateNode/deleteNode` from `@/lib/genesis-data`,
    `submitForm/runFlow` from `@/lib/genesis-flows`. Rows arrive FLAT (do not
    filter by `parentId`); read fields with `getFieldValue`/`getFieldNumber`,
    never by indexing `fieldValues` directly.
-7. Secrets stay server-side: third-party keyed APIs go through
-   `GenesisClient.proxy()` (`@taskade/genesis-client`) with `{{secret}}`
-   substitution. Never embed a key.
-8. Agent chat: use `<FloatingAgentChat agentId publicAgentId? />` from
-   `@/components/blocks`, or the SDK v2 two-component split. `useChat` crashes
-   on `undefined` chat.
-9. Auth, when needed: wrap with `<GenesisAuth>` from `@/lib/genesis-auth`.
-   Never build custom login flows.
+7. Secrets stay local: keyed APIs go through the `GenesisClient.proxy()`
+   shim (`@/lib/genesis-client-shim`) with `{{secret}}` substitution resolved
+   from `.env.local` (`VITE_SECRET_<ALIAS>`) or the Settings vault. Never
+   embed or log a key.
+8. Agent chat: use `<FloatingAgentChat />` from `@/components/blocks`, or
+   `useLocalAgentChat` from `@/lib/local-chat`. The local model is optional -
+   always keep the offline responder fallback.
+9. Auth, when needed: wrap with `<GenesisAuth>` and read `useAuth` from
+   `@/lib/genesis-auth`. Never build custom login flows.
 
 ## Read more (on demand)
 

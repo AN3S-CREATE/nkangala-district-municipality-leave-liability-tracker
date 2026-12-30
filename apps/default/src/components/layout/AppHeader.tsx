@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Building2, Clock, FileText, Lock, LogOut, Phone, RefreshCw, Shield } from 'lucide-react';
+import { Building2, Clock, FileText, Lock, LogOut, Phone, RefreshCw, Settings, Shield } from 'lucide-react';
 import { ThemeToggle } from '@/components/leave/ThemeToggle';
 
 export type MainNavId = 'leave' | 'documents';
@@ -17,6 +17,7 @@ export function AppHeader({
   isRefreshing,
   onSignOut,
   onOpenPrivacy,
+  onOpenSettings,
 }: {
   userDisplayName: string;
   activeNav: MainNavId;
@@ -25,6 +26,7 @@ export function AppHeader({
   isRefreshing: boolean;
   onSignOut: () => void;
   onOpenPrivacy: () => void;
+  onOpenSettings: () => void;
 }) {
   return (
     <>
@@ -115,6 +117,15 @@ export function AppHeader({
               className="text-muted-foreground hover:text-[hsl(var(--forest))]"
             >
               <RefreshCw className={`size-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onOpenSettings}
+              aria-label="Open local settings"
+              className="text-muted-foreground hover:text-[hsl(var(--forest))]"
+            >
+              <Settings className="size-4" />
             </Button>
             <Button
               variant="ghost"

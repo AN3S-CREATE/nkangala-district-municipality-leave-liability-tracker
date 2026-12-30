@@ -5,16 +5,13 @@ import { AgentChatBody, type AgentChatConfig } from '@/components/leave/AgentCha
 import {
   AGENT_ID,
   AGENT_NAME,
-  AGENT_PUBLIC_URL,
   HELPER_AGENT_ID,
   HELPER_AGENT_NAME,
-  HELPER_AGENT_PUBLIC_URL,
 } from '@/config/agent';
 
 const AUDITOR_CONFIG: AgentChatConfig = {
   agentId: AGENT_ID,
   agentName: AGENT_NAME,
-  publicUrl: AGENT_PUBLIC_URL,
   description: "Ask about the municipality's leave liability exposure.",
   icon: ScanSearch,
   starters: [
@@ -27,7 +24,6 @@ const AUDITOR_CONFIG: AgentChatConfig = {
 const HELPER_CONFIG: AgentChatConfig = {
   agentId: HELPER_AGENT_ID,
   agentName: HELPER_AGENT_NAME,
-  publicUrl: HELPER_AGENT_PUBLIC_URL,
   description: 'CSV import help and South African (BCEA) leave law & filing guidance.',
   icon: BookOpenCheck,
   starters: [

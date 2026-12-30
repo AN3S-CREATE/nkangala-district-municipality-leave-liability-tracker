@@ -9,6 +9,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning fol
 - `docs/MAINTENANCE.md`: weekly / monthly / quarterly / on-policy-change cadence with owners and evidence.
 - Pull-request template enforcing the every-change gate and the personal-data check.
 - Scheduled **Dependency audit** workflow (weekly `npm audit --audit-level=high`).
+- `apps/default/scripts/seed-from-export.ts`: idempotent export → local data/media migration with `--dry-run`, quarantine handling and `migration-manifest.json`.
+- Local Settings control panel (LLM endpoint/model, egress opt-in, workspace export/import/reset, manual flow triggers, operator profiles, secret vault).
+- `apps/default/docs/MIGRATION.md` documenting the standalone migration.
+- Expanded the test suite from 72 to 128 tests: storage fallbacks (localStorage hydration, quota, >4 MB cap, import/export), settings, secret vault, bounded egress/URL transform, client shim, local chat, local LLM, local automations and seed-contract invariants.
+
+### Changed
+- The app is now a self-contained offline Vite + React 18 application: no Taskade gateway (`/api/taskade/*`), no `@taskade/*` packages, no OIDC dependency and no CDN assets (fonts, shiki languages, mermaid).
+- Data access runs through the local Tri-Key engine (`src/lib/genesis-data`): IndexedDB primary, in-memory cache, localStorage mirror capped at 4 MB, seeded from `src/data/seed.json`.
+- Automations execute locally (`src/lib/local-automations.ts`); the email action writes to a local outbox.
+- Auth is an offline single-tenant operator profile (`GenesisAuth` + `useAuth`), with optional multi-profile switching.
+- Agent chat runs against Ollama/LM Studio with a 15 s connection timeout and an automatic offline data-grounded fallback.
+- Invoice blocks default to ZAR (`en-ZA`) formatting.
 
 ## [1.0.0] — 2026-12-22
 

@@ -18,6 +18,10 @@ export default defineConfig({
     environment: 'node',
     include: ['apps/default/src/**/*.test.{ts,tsx}'],
     restoreMocks: true,
+    // Windows CI/dev machines with antivirus can spend >5 s transforming a
+    // single heavy module; keep the default generous rather than flaky.
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
     coverage: {
       provider: 'v8',
       include: [

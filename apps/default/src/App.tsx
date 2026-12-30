@@ -4,8 +4,7 @@ import { toast } from 'sonner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { AlertTriangle, Building2, Download, Plus, Upload, X } from 'lucide-react';
-import { GenesisAuth } from '@/lib/genesis-auth';
-import { useAuth } from 'react-oidc-context';
+import { GenesisAuth, useAuth } from '@/lib/genesis-auth';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { AppHeader, type MainNavId } from '@/components/layout/AppHeader';
 import { AuthErrorScreen, AuthLoadingScreen, SignInScreen } from '@/components/auth/AuthScreens';
@@ -21,8 +20,11 @@ import { CsvImportDialog } from '@/components/leave/CsvImportDialog';
 import { DeleteEmployeeDialog } from '@/components/leave/DeleteEmployeeDialog';
 import { ExportCsvDialog } from '@/components/leave/ExportCsvDialog';
 import { PrivacyNoticeDialog } from '@/components/leave/PrivacyNoticeDialog';
-import { AgentChatPanel } from '@/components/leave/AgentChatPanel';
+import { FloatingAgentChat } from '@/components/blocks/agent-chat/FloatingAgentChat';
+import { LocalSettingsPanel } from '@/components/settings/LocalSettingsPanel';
 import { DocumentWorkspace } from '@/components/documents/DocumentWorkspace';
+import { BRANDING } from '@/config/branding';
+import { AGENT_ID } from '@/config/agent';
 import { exportEmployeesToCsv, downloadCsv } from '@/lib/csv';
 import { logger } from '@/lib/logger';
 import { todayInSouthAfrica } from '@/lib/date';
@@ -57,10 +59,11 @@ function ProtectedApp() {
   const [isDeleting, setIsDeleting] = React.useState(false);
   const [exportOpen, setExportOpen] = React.useState(false);
   const [privacyOpen, setPrivacyOpen] = React.useState(false);
+  const [settingsOpen, setSettingsOpen] = React.useState(false);
   const [activeMainNav, setActiveMainNav] = React.useState<MainNavId>('leave');
 
   React.useEffect(() => {
-    document.title = 'NKANGALA District Municipality — Leave Liability';
+    document.title = BRANDING.pageTitle;
   }, []);
 
   React.useEffect(() => {
@@ -199,6 +202,7 @@ function ProtectedApp() {
         isRefreshing={isLoading}
         onSignOut={() => void handleSignOut()}
         onOpenPrivacy={() => setPrivacyOpen(true)}
+        onOpenSettings={() => setSettingsOpen(true)}
       />
 
       {error != null && (
@@ -339,21 +343,23 @@ function ProtectedApp() {
         onConfirm={handleExportConfirmed}
       />
       <PrivacyNoticeDialog open={privacyOpen} onOpenChange={setPrivacyOpen} />
+      <LocalSettingsPanel open={settingsOpen} onOpenChange={setSettingsOpen} />
 
-      <AgentChatPanel />
+      <FloatingAgentChat title="NKANGALA Assistant" agentId={AGENT_ID} />
     </div>
   );
 }
 
 /**
  * Auth gate: branded loading, error, sign-in and signed-in states.
- * The sign-in prompt is handled natively by the OIDC provider redirect.
+ * Standalone mode resolves the local operator profile; multi-profile mode
+ * shows the sign-in screen until a profile is chosen.
  */
 function AuthGate() {
   const auth = useAuth();
 
   React.useEffect(() => {
-    document.title = 'NKANGALA District Municipality — Leave Liability';
+    document.title = BRANDING.pageTitle;
   }, []);
 
   const signIn = () => {
@@ -364,12 +370,12 @@ function AuthGate() {
   };
 
   React.useEffect(() => {
-    if (auth.error !== undefined) logger.error('OIDC error', { error: auth.error });
+    if (auth.error != null) logger.error('Local auth error', { error: auth.error });
   }, [auth.error]);
 
   if (auth.isLoading) return <AuthLoadingScreen />;
 
-  if (auth.error !== undefined) {
+  if (auth.error != null) {
     const errMsg = auth.error instanceof Error ? auth.error.message : String(auth.error);
     return (
       <AuthErrorScreen
