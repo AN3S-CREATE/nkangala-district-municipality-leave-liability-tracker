@@ -27,5 +27,30 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return;
+          if (id.includes('/leaflet/')) {
+            return 'vendor-maps';
+          }
+          if (id.includes('/@shikijs/') || id.includes('/shiki/') || id.includes('/streamdown/')) {
+            return 'vendor-markdown';
+          }
+          if (id.includes('/recharts/') || id.includes('/d3-')) {
+            return 'vendor-charts';
+          }
+          if (id.includes('/framer-motion/') || id.includes('/motion/')) {
+            return 'vendor-motion';
+          }
+          if (id.includes('/@radix-ui/')) {
+            return 'vendor-radix';
+          }
+          if (id.includes('/lucide-react/')) {
+            return 'vendor-icons';
+          }
+        },
+      },
+    },
   },
 });
